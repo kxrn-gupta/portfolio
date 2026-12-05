@@ -8,12 +8,14 @@ import Hero from './sections/Hero';
 import About from './sections/About';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
+import BookShowcase from './sections/BookShowcase';
 import Press from './sections/Press';
 import Contact from './sections/Contact';
 import Footer from './components/Footer';
 import Links from './pages/Links';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
+import BookDetailPage from './pages/BookDetailPage';
 import MusicPage from './pages/MusicPage';
 
 const App = () => {
@@ -74,6 +76,12 @@ const App = () => {
     normalizedPath.startsWith('/music') ||
     currentHash.toLowerCase().includes('#music');
 
+  const isBookPage =
+    normalizedPath === '/books/kuch-khas-baatein' ||
+    normalizedPath === '/books/kuch-khas-baatein/' ||
+    normalizedPath === '/books' ||
+    normalizedPath === '/books/';
+
   // Match /projects/:projectId
   const projectDetailMatch = currentPath.match(/^\/projects\/([a-zA-Z0-9_-]+)/i);
   const projectDetailId = projectDetailMatch ? projectDetailMatch[1] : null;
@@ -85,7 +93,7 @@ const App = () => {
       currentHash.toLowerCase().includes('#projects-all'));
 
   const isStandalonePage =
-    isLinksPage || isMusicPage || isProjectsAllPage || Boolean(projectDetailId);
+    isLinksPage || isMusicPage || isBookPage || isProjectsAllPage || Boolean(projectDetailId);
 
   useEffect(() => {
     if (isStandalonePage) return;
@@ -129,6 +137,11 @@ const App = () => {
           <ProjectDetailPage projectId={projectDetailId} />
           <Footer />
         </>
+      ) : isBookPage ? (
+        <>
+          <BookDetailPage />
+          <Footer />
+        </>
       ) : isProjectsAllPage ? (
         <>
           <ProjectsPage />
@@ -147,6 +160,7 @@ const App = () => {
             <About />
             <Skills />
             <Projects />
+            <BookShowcase />
             <Press />
             <Contact />
           </main>

@@ -71,6 +71,22 @@ As a music producer, Kxrn produces and engineers commercial records under his in
 
 ---
 
+## Published Literature
+
+### Kuch Khas Baatein: Ek Safar Ehsaas Ka
+- **Author Credit:** Chitresh Gupta (official alias of Kxrn Gupta / Karan Gupta)
+- **Format & Length:** Paperback | 58 Pages | Hindi (`hi`)
+- **Publication Date:** November 27, 2026 (`2026-11-27`) | Publisher: Self Published
+- **Price:** ₹249 INR / $8.99 USD
+- **Identifiers:** ISBN-13 `9788166172830` (`978-81-66172-83-0`) | ISBN-10 `8166172836` | ASIN `B0HTKFJF8W`
+- **Book Page:** [https://kxrn.is-a.dev/books/kuch-khas-baatein](https://kxrn.is-a.dev/books/kuch-khas-baatein)
+- **Official Store & Authority Records:**
+  - Amazon India: [https://www.amazon.in/dp/B0HTKFJF8W](https://www.amazon.in/dp/B0HTKFJF8W) ([https://amzn.in/d/0fKrxr0a](https://amzn.in/d/0fKrxr0a))
+  - Wikidata Work: [Q142387925](https://www.wikidata.org/wiki/Q142387925) | Edition: [Q142387992](https://www.wikidata.org/wiki/Q142387992)
+  - Open Library Work: [OL46718887W](https://openlibrary.org/works/OL46718887W) | Edition: [OL63386862M](https://openlibrary.org/books/OL63386862M)
+
+---
+
 ## Music Production & Audio Engineering Specs
 
 - **Digital Audio Workstation:** Image-Line FL Studio 21 Signature Edition

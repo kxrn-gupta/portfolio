@@ -7,6 +7,7 @@ const navLinks = [
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '/projects' },
+  { name: 'Book', href: '/books/kuch-khas-baatein' },
   { name: 'Music', href: '/music' },
   { name: 'Links', href: '/links' },
   { name: 'Press', href: '#press' },
@@ -35,6 +36,7 @@ const Navbar = () => {
 
   const isStandalonePage =
     pathname.toLowerCase().includes('/projects') ||
+    pathname.toLowerCase().includes('/books') ||
     pathname.toLowerCase().includes('/music') ||
     pathname.toLowerCase().includes('/links');
   const isScrolled = scrolled || isStandalonePage;
@@ -44,6 +46,9 @@ const Navbar = () => {
     if (link.name === 'Projects') {
       e.preventDefault();
       navigate('/projects');
+    } else if (link.name === 'Book') {
+      e.preventDefault();
+      navigate('/books/kuch-khas-baatein');
     } else if (link.name === 'Music') {
       e.preventDefault();
       navigate('/music');

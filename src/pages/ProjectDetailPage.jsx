@@ -348,6 +348,8 @@ const ProjectDetailPage = ({ projectId }) => {
             <span className="hub-sep">•</span>
             <a href="/music" onClick={(e) => { e.preventDefault(); navigate('/music'); }}>Music Discography</a>
             <span className="hub-sep">•</span>
+            <a href="/books/kuch-khas-baatein" onClick={(e) => { e.preventDefault(); navigate('/books/kuch-khas-baatein'); }}>Published Book</a>
+            <span className="hub-sep">•</span>
             <a href="/links" onClick={(e) => { e.preventDefault(); navigate('/links'); }}>Official Links</a>
           </div>
         </motion.section>

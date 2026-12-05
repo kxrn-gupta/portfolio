@@ -8,6 +8,8 @@ const Footer = () => {
     e.preventDefault();
     if (href === '/projects') {
       navigate('/projects');
+    } else if (href === '/books/kuch-khas-baatein') {
+      navigate('/books/kuch-khas-baatein');
     } else if (href === '/music') {
       navigate('/music');
     } else if (href === '/links') {
@@ -39,6 +41,7 @@ const Footer = () => {
             <a href="#about" onClick={(e) => handleNav('#about', e)}>About</a>
             <a href="#skills" onClick={(e) => handleNav('#skills', e)}>Skills</a>
             <a href="/projects" onClick={(e) => handleNav('/projects', e)}>Projects</a>
+            <a href="/books/kuch-khas-baatein" onClick={(e) => handleNav('/books/kuch-khas-baatein', e)}>Book</a>
             <a href="/music" onClick={(e) => handleNav('/music', e)}>Music</a>
             <a href="/links" onClick={(e) => handleNav('/links', e)}>Links</a>
             <a href="#press" onClick={(e) => handleNav('#press', e)}>Press</a>

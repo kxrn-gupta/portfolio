@@ -81,6 +81,36 @@ const linkGroups = [
     ],
   },
   {
+    groupTitle: 'PUBLISHED BOOK & LITERATURE',
+    items: [
+      {
+        title: 'Kuch Khas Baatein: Ek Safar Ehsaas Ka',
+        desc: 'Hindi Poetry Paperback by Chitresh Gupta (ISBN 978-81-66172-83-0)',
+        url: '/books/kuch-khas-baatein',
+        icon: '📖',
+        internal: true,
+      },
+      {
+        title: 'Buy on Amazon India (ASIN: B0HTKFJF8W)',
+        desc: 'Paperback · 58 Pages · ₹249 INR / $8.99 USD',
+        url: 'https://www.amazon.in/dp/B0HTKFJF8W',
+        icon: '🛒',
+      },
+      {
+        title: 'Open Library Work Record',
+        desc: 'OL46718887W · Official Bibliographic Entry',
+        url: 'https://openlibrary.org/works/OL46718887W',
+        icon: '🏛️',
+      },
+      {
+        title: 'Wikidata Literary Work',
+        desc: 'Q142387925 · Knowledge Graph Entity',
+        url: 'https://www.wikidata.org/wiki/Q142387925',
+        icon: '🌐',
+      },
+    ],
+  },
+  {
     groupTitle: 'ENTERPRISE & HUBS',
     items: [
       {
@@ -340,6 +370,10 @@ const Links = () => {
             </a>
             <a href="/music" onClick={(e) => { e.preventDefault(); navigate('/music'); }} className="portfolio-pill">
               <span>Music Discography</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <a href="/books/kuch-khas-baatein" onClick={(e) => { e.preventDefault(); navigate('/books/kuch-khas-baatein'); }} className="portfolio-pill">
+              <span>Published Book</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
           </div>

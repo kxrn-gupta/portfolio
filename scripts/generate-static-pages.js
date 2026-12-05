@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { projectsData } from '../src/data/projectsData.js';
 import { musicReleases } from '../src/data/musicData.js';
+import { booksData, featuredBook } from '../src/data/booksData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -134,6 +135,39 @@ function generateHomepageHtml() {
       </div>
     </section>
 
+    <section id="book" class="book-section" style="max-width:1200px; margin:0 auto; padding:60px 24px; border-top:1px solid rgba(255,255,255,0.08);">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h2 style="font-size:2rem; font-weight:800; color:#ffffff; margin:0 0 8px;">Featured Book &amp; Literature</h2>
+          <p style="font-size:1rem; color:#94a3b8; margin:0;">Hindi Poetry Paperback &bull; Authored as ${featuredBook.authorCredit} (${featuredBook.authorAliases}).</p>
+        </div>
+        <a href="/books/kuch-khas-baatein" style="color:#fbbf24; font-size:0.95rem; font-weight:600; text-decoration:none;">Full Book Page &amp; Specs &rarr;</a>
+      </div>
+
+      <article style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:28px; padding:28px; border:1px solid rgba(245,158,11,0.25); border-radius:14px; background:rgba(15,15,25,0.85); align-items:center;">
+        <div style="max-width:240px;">
+          <a href="/books/kuch-khas-baatein">
+            <img src="${featuredBook.coverImage}" alt="${featuredBook.title} book cover" style="width:100%; border-radius:10px; display:block;" />
+          </a>
+        </div>
+        <div>
+          <span style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); color:#fbbf24; padding:3px 10px; border-radius:12px; font-size:0.8rem; font-weight:600;">${featuredBook.format} &bull; ${featuredBook.pages} Pages &bull; ${featuredBook.language} (${featuredBook.inLanguage})</span>
+          <h3 style="font-size:1.7rem; color:#ffffff; margin:12px 0 6px;">
+            <a href="/books/kuch-khas-baatein" style="color:#ffffff; text-decoration:none;">${featuredBook.title}</a>
+          </h3>
+          <p style="font-size:0.95rem; color:#38bdf8; margin:0 0 12px;">By <strong>${featuredBook.authorCredit}</strong> (${featuredBook.authorAliases}) &bull; Published ${featuredBook.publicationDateFormatted} &bull; ${featuredBook.publisher}</p>
+          <p style="font-size:0.95rem; color:#cbd5e1; line-height:1.7; margin-bottom:10px;">${featuredBook.blurbParagraphs[0]}</p>
+          <p style="font-size:0.9rem; color:#94a3b8; margin-bottom:16px;">ISBN-13: ${featuredBook.isbn13} (${featuredBook.isbn13Formatted}) &bull; ISBN-10: ${featuredBook.isbn10} &bull; ASIN: ${featuredBook.asin} &bull; Price: ${featuredBook.priceInr} / ${featuredBook.priceUsd}</p>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="/books/kuch-khas-baatein" style="color:#fbbf24; font-size:0.9rem; font-weight:600; text-decoration:none;">Read Book Details &rarr;</a>
+            <a href="${featuredBook.officialLinks.amazonIndia}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; font-size:0.9rem; font-weight:600; text-decoration:none;">Buy on Amazon India &nearr;</a>
+            <a href="${featuredBook.officialLinks.openLibraryWork}" target="_blank" rel="noopener noreferrer" style="color:#94a3b8; font-size:0.85rem; text-decoration:none;">Open Library &nearr;</a>
+            <a href="${featuredBook.officialLinks.wikidataWork}" target="_blank" rel="noopener noreferrer" style="color:#94a3b8; font-size:0.85rem; text-decoration:none;">Wikidata (${featuredBook.officialLinks.wikidataWork.split('/').pop()}) &nearr;</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <section id="music" class="music-section" style="max-width:1200px; margin:0 auto; padding:60px 24px; border-top:1px solid rgba(255,255,255,0.08);">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:16px;">
         <div>
@@ -193,6 +227,7 @@ function generateHomepageHtml() {
       <nav aria-label="Comprehensive Site Interlinks" style="display:flex; justify-content:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
         <a href="/" style="color:#94a3b8;">Home</a> &bull;
         <a href="/projects" style="color:#94a3b8;">All Projects</a> &bull;
+        <a href="/books/kuch-khas-baatein" style="color:#94a3b8;">Published Book</a> &bull;
         <a href="/music" style="color:#94a3b8;">Music Discography</a> &bull;
         <a href="/links" style="color:#94a3b8;">Links Hub</a> &bull;
         <a href="/projects/swarmforge" style="color:#94a3b8;">SwarmForge</a> &bull;
@@ -526,9 +561,164 @@ function generateLinksHtml() {
   `;
 }
 
+function generateBookDetailHtml(book) {
+  return `
+    <article class="book-detail-page" style="max-width:1200px; margin:0 auto; padding:100px 24px 80px;">
+      <nav aria-label="Breadcrumb" style="margin-bottom:24px; font-size:0.85rem;">
+        <a href="/" style="color:#94a3b8;">Home</a> /
+        <span style="color:#94a3b8;">Books</span> /
+        <span style="color:#f8fafc; font-weight:600;">${book.title}</span>
+      </nav>
+
+      <header style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:36px; margin-bottom:40px; align-items:start;">
+        <div style="max-width:320px;">
+          <img src="${book.coverImage}" alt="${book.title} Paperback Cover by ${book.authorCredit}" style="width:100%; border-radius:14px; border:1px solid rgba(245,158,11,0.35); display:block;" />
+          <p style="margin-top:12px; font-size:0.95rem; color:#fbbf24; font-weight:700;">Price: ${book.priceInr} / ${book.priceUsd}</p>
+        </div>
+
+        <div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <span style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); color:#fbbf24; padding:4px 12px; border-radius:12px; font-size:0.8rem; font-weight:600;">${book.format} &bull; ${book.pages} Pages</span>
+            <span style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); color:#38bdf8; padding:4px 12px; border-radius:12px; font-size:0.8rem; font-weight:600;">Language: ${book.language} (${book.inLanguage})</span>
+          </div>
+          <h1 style="font-size:2.6rem; font-weight:800; color:#ffffff; margin:0 0 10px;">${book.title}</h1>
+          <p style="font-size:1.1rem; color:#38bdf8; margin:0 0 16px;">By <strong>${book.authorCredit}</strong> (official alias of ${book.authorAliases})</p>
+          <p style="font-size:0.92rem; color:#94a3b8; margin:0 0 24px;">Published ${book.publicationDateFormatted} (${book.publicationDate}) &bull; ${book.publisher}</p>
+
+          <section aria-label="Book Blurb" style="margin-bottom:24px;">
+            <h2 style="font-size:1.25rem; color:#fbbf24; margin:0 0 12px;">About the Book</h2>
+            ${book.blurbParagraphs.map((p) => `<p style="line-height:1.85; color:#cbd5e1; margin:0 0 14px;">${p}</p>`).join('\n            ')}
+          </section>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="${book.officialLinks.amazonIndia}" target="_blank" rel="noopener noreferrer" style="padding:12px 22px; background:#ffffff; color:#08080d; border-radius:9999px; font-weight:700; text-decoration:none;">Buy on Amazon India (${book.priceInr}) &nearr;</a>
+            <a href="${book.officialLinks.amazonShort}" target="_blank" rel="noopener noreferrer" style="padding:12px 22px; border:1px solid rgba(255,255,255,0.2); color:#ffffff; border-radius:9999px; font-weight:600; text-decoration:none;">Amazon Short Link &nearr;</a>
+          </div>
+        </div>
+      </header>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; margin-bottom:40px;">
+        <section style="padding:24px; border:1px solid rgba(255,255,255,0.1); border-radius:14px; background:rgba(15,15,25,0.85);">
+          <h2 style="font-size:1.35rem; color:#ffffff; margin:0 0 16px;">Verified Bibliographic Metadata</h2>
+          <dl style="display:grid; gap:10px; font-size:0.95rem;">
+            <div><dt style="color:#94a3b8;"><strong>Title</strong></dt><dd style="color:#ffffff; margin:2px 0 0;">${book.title}</dd></div>
+            <div><dt style="color:#94a3b8;"><strong>Author Credit</strong></dt><dd style="color:#ffffff; margin:2px 0 0;">${book.authorCredit} (${book.authorAliases})</dd></div>
+            <div><dt style="color:#94a3b8;"><strong>Format &amp; Pages</strong></dt><dd style="color:#ffffff; margin:2px 0 0;">${book.format} | ${book.pages} Pages</dd></div>
+            <div><dt style="color:#94a3b8;"><strong>Language</strong></dt><dd style="color:#ffffff; margin:2px 0 0;">${book.language} (inLanguage: ${book.inLanguage})</dd></div>
+            <div><dt style="color:#94a3b8;"><strong>Publication Date</strong></dt><dd style="color:#ffffff; margin:2px 0 0;">${book.publicationDateFormatted} (${book.publicationDate})</dd></div>
+            <div><dt style="color:#94a3b8;"><strong>Publisher</strong></dt><dd style="color:#ffffff; margin:2px 0 0;">${book.publisher}</dd></div>
+            <div><dt style="color:#94a3b8;"><strong>Price</strong></dt><dd style="color:#fbbf24; margin:2px 0 0;">${book.priceInr} / ${book.priceUsd}</dd></div>
+            <div><dt style="color:#94a3b8;"><strong>ISBN-13</strong></dt><dd style="color:#38bdf8; margin:2px 0 0;">${book.isbn13} (${book.isbn13Formatted})</dd></div>
+            <div><dt style="color:#94a3b8;"><strong>ISBN-10</strong></dt><dd style="color:#38bdf8; margin:2px 0 0;">${book.isbn10}</dd></div>
+            <div><dt style="color:#94a3b8;"><strong>Amazon ASIN</strong></dt><dd style="color:#38bdf8; margin:2px 0 0;">${book.asin}</dd></div>
+          </dl>
+        </section>
+
+        <aside style="padding:24px; border:1px solid rgba(255,255,255,0.1); border-radius:14px; background:rgba(15,15,25,0.85);">
+          <h2 style="font-size:1.35rem; color:#ffffff; margin:0 0 16px;">Official Authority &amp; Store Links</h2>
+          <ul style="list-style:none; padding:0; margin:0; display:grid; gap:12px;">
+            <li><a href="${book.officialLinks.amazonIndia}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Amazon India (ASIN: ${book.asin}) &nearr;</a></li>
+            <li><a href="${book.officialLinks.amazonShort}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Amazon Short Link (amzn.in/d/0fKrxr0a) &nearr;</a></li>
+            <li><a href="${book.officialLinks.wikidataWork}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Wikidata Work (Q142387925) &nearr;</a></li>
+            <li><a href="${book.officialLinks.wikidataEdition}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Wikidata Edition (Q142387992) &nearr;</a></li>
+            <li><a href="${book.officialLinks.openLibraryWork}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Open Library Work (OL46718887W) &nearr;</a></li>
+            <li><a href="${book.officialLinks.openLibraryEdition}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Open Library Edition (OL63386862M) &nearr;</a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <footer style="margin-top:40px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1); text-align:center; font-size:0.9rem; color:#94a3b8;">
+        <nav aria-label="Book Page Global Navigation">
+          <a href="/" style="color:#38bdf8; margin:0 10px;">Portfolio Home</a> &bull;
+          <a href="/projects" style="color:#38bdf8; margin:0 10px;">All Projects</a> &bull;
+          <a href="/music" style="color:#38bdf8; margin:0 10px;">Music Discography</a> &bull;
+          <a href="/links" style="color:#38bdf8; margin:0 10px;">Official Links</a>
+        </nav>
+      </footer>
+    </article>
+  `;
+}
+
 // --- Page Definitions ---
 
 const pages = [
+  {
+    route: 'books/kuch-khas-baatein',
+    title: 'Kuch Khas Baatein: Ek Safar Ehsaas Ka | Book by Chitresh Gupta (Kxrn)',
+    description: 'Official book page for Kuch Khas Baatein: Ek Safar Ehsaas Ka by Chitresh Gupta (Kxrn Gupta / Karan Gupta). 58-page Hindi poetry paperback published Nov 27, 2026. ISBN-13: 9788166172830, ASIN: B0HTKFJF8W.',
+    canonical: 'https://kxrn.is-a.dev/books/kuch-khas-baatein',
+    image: 'https://kxrn.is-a.dev/books/kuch-khas-baatein-cover.jpg',
+    ogType: 'book',
+    extraOpenGraph: [
+      '<meta property="book:isbn" content="9788166172830" />',
+      '<meta property="book:release_date" content="2026-11-27" />'
+    ],
+    extraJsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://kxrn.is-a.dev/books/kuch-khas-baatein#breadcrumb',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: 'https://kxrn.is-a.dev/'
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Books',
+              item: 'https://kxrn.is-a.dev/books/kuch-khas-baatein'
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Kuch Khas Baatein: Ek Safar Ehsaas Ka',
+              item: 'https://kxrn.is-a.dev/books/kuch-khas-baatein'
+            }
+          ]
+        },
+        {
+          '@type': 'Book',
+          '@id': 'https://kxrn.is-a.dev/#kuch-khas-baatein',
+          name: 'Kuch Khas Baatein: Ek Safar Ehsaas Ka',
+          alternateName: 'Kuch Khas Baatein',
+          isbn: '9788166172830',
+          numberOfPages: 58,
+          inLanguage: 'hi',
+          bookFormat: 'https://schema.org/Paperback',
+          datePublished: '2026-11-27',
+          url: 'https://kxrn.is-a.dev/books/kuch-khas-baatein',
+          image: 'https://kxrn.is-a.dev/books/kuch-khas-baatein-cover.jpg',
+          author: {
+            '@id': 'https://kxrn.is-a.dev/#person'
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Self Published'
+          },
+          offers: {
+            '@type': 'Offer',
+            price: '249',
+            priceCurrency: 'INR',
+            availability: 'https://schema.org/InStock',
+            url: 'https://www.amazon.in/dp/B0HTKFJF8W'
+          },
+          sameAs: [
+            'https://www.amazon.in/dp/B0HTKFJF8W',
+            'https://amzn.in/d/0fKrxr0a',
+            'https://www.wikidata.org/wiki/Q142387925',
+            'https://www.wikidata.org/wiki/Q142387992',
+            'https://openlibrary.org/works/OL46718887W',
+            'https://openlibrary.org/books/OL63386862M'
+          ]
+        }
+      ]
+    },
+    getContent: () => generateBookDetailHtml(booksData[0])
+  },
   {
     route: 'music',
     title: 'Music Discography & Audio Engineering | Kxrn',
@@ -633,6 +823,37 @@ for (const page of pages) {
   if (page.image) {
     html = html.replace(/<meta property="og:image" content=".*?"\s*\/?>/i, `<meta property="og:image" content="${page.image}">`);
     html = html.replace(/<meta name="twitter:image" content=".*?"\s*\/?>/i, `<meta name="twitter:image" content="${page.image}" />`);
+  }
+
+  // Replace og:type and inject extra OpenGraph tags (e.g. book:isbn, book:release_date)
+  if (page.ogType) {
+    html = html.replace(/<meta property="og:type" content=".*?"\s*\/?>/i, `<meta property="og:type" content="${page.ogType}" />`);
+  }
+  if (page.extraOpenGraph && page.extraOpenGraph.length > 0) {
+    html = html.replace(
+      /<meta property="og:image" content=".*?"\s*\/?>/i,
+      (match) => `${match}\n    ${page.extraOpenGraph.join('\n    ')}`
+    );
+  }
+
+  // For book page: remove duplicate #kuch-khas-baatein from inherited @graph and emit clean BreadcrumbList + Book JSON-LD
+  if (page.extraJsonLd) {
+    html = html.replace(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i,
+      (fullMatch, jsonText) => {
+        try {
+          const parsed = JSON.parse(jsonText);
+          if (Array.isArray(parsed['@graph'])) {
+            parsed['@graph'] = parsed['@graph'].filter(
+              (node) => node['@id'] !== 'https://kxrn.is-a.dev/#kuch-khas-baatein'
+            );
+          }
+          return `<script type="application/ld+json">\n${JSON.stringify(parsed, null, 2)}\n    </script>\n    <script type="application/ld+json">\n${JSON.stringify(page.extraJsonLd, null, 2)}\n    </script>`;
+        } catch {
+          return fullMatch;
+        }
+      }
+    );
   }
 
   // Pre-render rich semantic HTML inside <div id="root">
