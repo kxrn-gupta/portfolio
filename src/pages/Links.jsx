@@ -133,7 +133,7 @@ const linkGroups = [
       },
       {
         title: 'GitHub Repositories',
-        desc: '@karan5028ji · SwarmForge & Open Source',
+        desc: '@kxrn-gupta · SwarmForge & Open Source',
         url: 'https://github.com/kxrn-gupta',
         icon: '💻',
       },

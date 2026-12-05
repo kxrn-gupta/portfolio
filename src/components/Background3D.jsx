@@ -87,7 +87,7 @@ const starsFragmentShader = `
 `;
 
 /* ---- Starfield Component ---- */
-const Starfield = ({ scrollProgress, isMobile }) => {
+const Starfield = ({ scrollProgressRef, isMobile }) => {
   const pointsRef = useRef();
 
   const [geometry, material] = useMemo(() => {
@@ -130,14 +130,14 @@ const Starfield = ({ scrollProgress, isMobile }) => {
       pointsRef.current.rotation.x += 0.0002;
       pointsRef.current.rotation.y += 0.0003;
     }
-    material.uniforms.opacity.value = Math.max(0, 1 - scrollProgress * 1.2);
+    material.uniforms.opacity.value = Math.max(0, 1 - scrollProgressRef.current * 1.2);
   });
 
   return <points ref={pointsRef} geometry={geometry} material={material} />;
 };
 
 /* ---- Main 3D Scene Controller ---- */
-const BackgroundScene = ({ scrollProgress, isMobile }) => {
+const BackgroundScene = ({ scrollProgressRef, isMobile }) => {
   const meshRef = useRef();
   const { camera } = useThree();
 
@@ -171,6 +171,7 @@ const BackgroundScene = ({ scrollProgress, isMobile }) => {
 
   useFrame((state, delta) => {
     uniforms.time.value += delta;
+    const progress = scrollProgressRef.current;
 
     if (meshRef.current) {
       meshRef.current.rotation.x += delta * 0.3;
@@ -181,14 +182,14 @@ const BackgroundScene = ({ scrollProgress, isMobile }) => {
 
       meshRef.current.rotation.z = THREE.MathUtils.lerp(
         meshRef.current.rotation.z,
-        mouseX * 0.5 + scrollProgress * Math.PI,
+        mouseX * 0.5 + progress * Math.PI,
         0.05
       );
 
-      const targetZ = 4.2 + scrollProgress * 11.8;
+      const targetZ = 4.2 + progress * 11.8;
       camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
 
-      const targetY = (scrollProgress - 0.5) * -4.0;
+      const targetY = (progress - 0.5) * -4.0;
       meshRef.current.position.y = THREE.MathUtils.lerp(
         meshRef.current.position.y,
         targetY - mouseY * 0.5,
@@ -201,8 +202,8 @@ const BackgroundScene = ({ scrollProgress, isMobile }) => {
       );
 
       let currentOpacity = 1.0;
-      if (scrollProgress > 0.12) {
-        currentOpacity = Math.max(0, 1 - (scrollProgress - 0.12) / 0.3);
+      if (progress > 0.12) {
+        currentOpacity = Math.max(0, 1 - (progress - 0.12) / 0.3);
       }
       uniforms.opacity.value = THREE.MathUtils.lerp(
         uniforms.opacity.value,
@@ -217,60 +218,79 @@ const BackgroundScene = ({ scrollProgress, isMobile }) => {
       <mesh ref={meshRef} material={material}>
         <torusKnotGeometry args={isMobile ? [2, 0.5, 128, 24] : [2, 0.5, 256, 48]} />
       </mesh>
-      <Starfield scrollProgress={scrollProgress} isMobile={isMobile} />
+      <Starfield scrollProgressRef={scrollProgressRef} isMobile={isMobile} />
     </>
   );
 };
 
 /* ---- Full-Screen Background Component ---- */
 const Background3D = () => {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [blurAmount, setBlurAmount] = useState(0);
+  const wrapperRef = useRef(null);
+  const scrollProgressRef = useRef(0);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768 || window.matchMedia('(hover: none)').matches);
+      const mobile = window.innerWidth < 768 || window.matchMedia('(hover: none)').matches;
+      setIsMobile((prev) => (prev !== mobile ? mobile : prev));
     };
 
     checkMobile();
-    window.addEventListener('resize', checkMobile);
+    window.addEventListener('resize', checkMobile, { passive: true });
+
+    let lastBlur = -1;
+    let lastOpacity = -1;
+    let rafId = null;
+
+    const applyScrollStyles = () => {
+      rafId = null;
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalScroll <= 0) return;
+
+      const progress = Math.min(1, Math.max(0, window.scrollY / totalScroll));
+      scrollProgressRef.current = progress;
+
+      const nextBlur = progress > 0.1 ? Math.min(24, Math.round((progress - 0.1) * 50)) : 0;
+      const nextOpacity = Math.min(1, Math.max(0, Number((1 - (progress - 0.7) * 3).toFixed(3))));
+
+      const wrapper = wrapperRef.current;
+      if (!wrapper) return;
+
+      if (nextBlur !== lastBlur) {
+        lastBlur = nextBlur;
+        wrapper.style.filter = nextBlur > 0 ? `blur(${nextBlur}px)` : 'none';
+      }
+      if (nextOpacity !== lastOpacity) {
+        lastOpacity = nextOpacity;
+        wrapper.style.opacity = String(nextOpacity);
+      }
+    };
 
     const handleScroll = () => {
-      const totalScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        const progress = Math.min(1, Math.max(0, window.scrollY / totalScroll));
-        setScrollProgress(progress);
-        const newBlur = progress > 0.1 ? Math.min(24, Math.round((progress - 0.1) * 50)) : 0;
-        setBlurAmount((prev) => (prev !== newBlur ? newBlur : prev));
+      if (rafId === null) {
+        rafId = requestAnimationFrame(applyScrollStyles);
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    applyScrollStyles();
 
     return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', checkMobile);
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
   return (
-    <div
-      className="bg-3d-wrapper"
-      style={{
-        filter: blurAmount > 0 ? `blur(${blurAmount}px)` : 'none',
-        opacity: Math.max(0, 1 - (scrollProgress - 0.7) * 3),
-      }}
-    >
+    <div ref={wrapperRef} className="bg-3d-wrapper">
       <Canvas
         camera={{ position: [0, 0, 4.2], fov: 50 }}
         gl={{ antialias: true, alpha: true }}
         dpr={isMobile ? [1, 1] : [1, 1.5]}
       >
         <BackgroundScene
-          scrollProgress={scrollProgress}
+          scrollProgressRef={scrollProgressRef}
           isMobile={isMobile}
         />
       </Canvas>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import {
@@ -79,6 +79,20 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState(null); // { type: 'success' | 'error', text: '' }
   const [cooldown, setCooldown] = useState(0);
+  const toastTimerRef = useRef(null);
+  const cooldownIntervalRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      if (cooldownIntervalRef.current) clearInterval(cooldownIntervalRef.current);
+    };
+  }, []);
+
+  const scheduleToastClear = (delayMs) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(null), delayMs);
+  };
 
   const validateField = (name, value) => {
     const sanitized = sanitizeInput(value);
@@ -132,7 +146,7 @@ const Contact = () => {
     if (newErrors.name || newErrors.email || newErrors.message) {
       setErrors(newErrors);
       setToast({ type: 'error', text: 'Please resolve the highlighted form errors before submitting.' });
-      setTimeout(() => setToast(null), 4000);
+      scheduleToastClear(4000);
       return;
     }
 
@@ -152,6 +166,16 @@ const Contact = () => {
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setIsSubmitting(false);
+      setToast({
+        type: 'error',
+        text: 'Contact relay is not configured. Please reach out directly at Karan5028ji@gmail.com.',
+      });
+      scheduleToastClear(6000);
+      return;
+    }
 
     try {
       // Initialize SDK
@@ -199,10 +223,12 @@ const Contact = () => {
 
       // Start 15-second rate limiting cooldown
       setCooldown(15);
-      const timer = setInterval(() => {
+      if (cooldownIntervalRef.current) clearInterval(cooldownIntervalRef.current);
+      cooldownIntervalRef.current = setInterval(() => {
         setCooldown((prev) => {
           if (prev <= 1) {
-            clearInterval(timer);
+            clearInterval(cooldownIntervalRef.current);
+            cooldownIntervalRef.current = null;
             return 0;
           }
           return prev - 1;
@@ -215,7 +241,7 @@ const Contact = () => {
       setToast({ type: 'error', text: `${errMsg} Please try again or email directly.` });
     } finally {
       setIsSubmitting(false);
-      setTimeout(() => setToast(null), 6000);
+      scheduleToastClear(6000);
     }
   };
 

@@ -7,6 +7,7 @@ const CustomCursor = () => {
 
   const pos = useRef({ x: -100, y: -100 });
   const target = useRef({ x: -100, y: -100 });
+  const isVisibleRef = useRef(false);
   const [isHovered, setIsHovered] = useState(false);
   const [hoverText, setHoverText] = useState('');
   const [isMouseDown, setIsMouseDown] = useState(false);
@@ -15,10 +16,17 @@ const CustomCursor = () => {
   useEffect(() => {
     // Only disable custom cursor on pure touch devices (like mobile phones)
     const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if (isTouch) return;
+    if (isTouch) return undefined;
+
+    const showCursor = () => {
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }
+    };
 
     const handleMouseMove = (e) => {
-      setIsVisible(true);
+      showCursor();
       target.current = { x: e.clientX, y: e.clientY };
 
       // Instant position for central dot
@@ -29,25 +37,31 @@ const CustomCursor = () => {
 
     const handleMouseDown = () => setIsMouseDown(true);
     const handleMouseUp = () => setIsMouseDown(false);
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const handleMouseLeave = () => {
+      isVisibleRef.current = false;
+      setIsVisible(false);
+    };
+    const handleMouseEnter = showCursor;
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
+    window.addEventListener('mouseup', handleMouseUp, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
 
-    // Smooth Lerp loop for outer magnetic ring
+    // Smooth Lerp loop for outer magnetic ring (skip DOM writes when idle/hidden)
     let animationFrameId;
     const lerp = (start, end, factor) => start + (end - start) * factor;
 
     const render = () => {
-      pos.current.x = lerp(pos.current.x, target.current.x, 0.18);
-      pos.current.y = lerp(pos.current.y, target.current.y, 0.18);
-
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
+      if (isVisibleRef.current && ringRef.current) {
+        const dx = target.current.x - pos.current.x;
+        const dy = target.current.y - pos.current.y;
+        if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) {
+          pos.current.x = lerp(pos.current.x, target.current.x, 0.18);
+          pos.current.y = lerp(pos.current.y, target.current.y, 0.18);
+          ringRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
+        }
       }
 
       animationFrameId = requestAnimationFrame(render);

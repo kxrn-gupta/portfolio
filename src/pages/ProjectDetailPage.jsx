@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { projectsData } from '../data/projectsData';
 import { navigate } from '../utils/navigate';
@@ -6,6 +6,13 @@ import './ProjectDetailPage.css';
 
 const ProjectDetailPage = ({ projectId }) => {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const project = projectsData.find((p) => p.id === projectId);
 
@@ -34,9 +41,10 @@ const ProjectDetailPage = ({ projectId }) => {
   }, [projectId, project]);
 
   const handleCopy = (text) => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
   };
 
   if (!project) {

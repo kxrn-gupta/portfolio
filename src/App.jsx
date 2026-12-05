@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import Background3D from './components/Background3D';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
@@ -12,29 +11,34 @@ import BookShowcase from './sections/BookShowcase';
 import Press from './sections/Press';
 import Contact from './sections/Contact';
 import Footer from './components/Footer';
-import Links from './pages/Links';
-import ProjectsPage from './pages/ProjectsPage';
-import ProjectDetailPage from './pages/ProjectDetailPage';
-import BookDetailPage from './pages/BookDetailPage';
-import MusicPage from './pages/MusicPage';
+
+const Background3D = lazy(() => import('./components/Background3D'));
+const Links = lazy(() => import('./pages/Links'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
+const BookDetailPage = lazy(() => import('./pages/BookDetailPage'));
+const MusicPage = lazy(() => import('./pages/MusicPage'));
 
 const App = () => {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
   const [currentHash, setCurrentHash] = useState(window.location.hash);
 
   useEffect(() => {
-    // popstate = our navigate() SPA calls → scroll to top on route change (unless navigating with a hash)
+    // popstate = our navigate() SPA calls -> scroll to top on route change (unless navigating with a hash)
     const handlePopState = () => {
       setCurrentPath(window.location.pathname);
       setCurrentHash(window.location.hash);
       if (!window.location.hash) {
+        if (window.lenis) {
+          window.lenis.scrollTo(0, { immediate: true });
+        }
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
       }
     };
 
-    // hashchange = same-page anchor clicks (#about, #contact) → only update state, NO scroll reset
+    // hashchange = same-page anchor clicks (#about, #contact) -> only update state, NO scroll reset
     const handleHashChange = () => {
       setCurrentHash(window.location.hash);
     };
@@ -49,21 +53,28 @@ const App = () => {
 
   useEffect(() => {
     if (!window.location.hash) {
+      if (window.lenis) {
+        window.lenis.scrollTo(0, { immediate: true });
+      }
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-    } else {
-      setTimeout(() => {
-        const el = document.querySelector(window.location.hash);
-        if (el) {
-          if (window.lenis) {
-            window.lenis.scrollTo(el, { offset: -60, duration: 1.2 });
-          } else {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
-        }
-      }, 100);
+      return undefined;
     }
+
+    const hashTarget = window.location.hash;
+    const timerId = window.setTimeout(() => {
+      const el = document.querySelector(hashTarget);
+      if (el) {
+        if (window.lenis) {
+          window.lenis.scrollTo(el, { offset: -60, duration: 1.2 });
+        } else {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }, 100);
+
+    return () => window.clearTimeout(timerId);
   }, [currentPath]);
 
   const normalizedPath = currentPath.toLowerCase();
@@ -96,7 +107,7 @@ const App = () => {
     isLinksPage || isMusicPage || isBookPage || isProjectsAllPage || Boolean(projectDetailId);
 
   useEffect(() => {
-    if (isStandalonePage) return;
+    if (isStandalonePage) return undefined;
 
     const lenis = new Lenis({
       duration: 1.2,
@@ -123,7 +134,9 @@ const App = () => {
     return (
       <>
         <CustomCursor />
-        <Links />
+        <Suspense fallback={null}>
+          <Links />
+        </Suspense>
       </>
     );
   }
@@ -134,27 +147,37 @@ const App = () => {
       <Navbar />
       {projectDetailId ? (
         <>
-          <ProjectDetailPage projectId={projectDetailId} />
+          <Suspense fallback={null}>
+            <ProjectDetailPage projectId={projectDetailId} />
+          </Suspense>
           <Footer />
         </>
       ) : isBookPage ? (
         <>
-          <BookDetailPage />
+          <Suspense fallback={null}>
+            <BookDetailPage />
+          </Suspense>
           <Footer />
         </>
       ) : isProjectsAllPage ? (
         <>
-          <ProjectsPage />
+          <Suspense fallback={null}>
+            <ProjectsPage />
+          </Suspense>
           <Footer />
         </>
       ) : isMusicPage ? (
         <>
-          <MusicPage />
+          <Suspense fallback={null}>
+            <MusicPage />
+          </Suspense>
           <Footer />
         </>
       ) : (
         <>
-          <Background3D />
+          <Suspense fallback={null}>
+            <Background3D />
+          </Suspense>
           <main>
             <Hero />
             <About />

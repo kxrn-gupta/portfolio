@@ -11,6 +11,9 @@ import {
   TerminalSystemsIcon,
 } from '../components/TechIcons';
 import './Skills.css';
+import { createTiltHandlers } from '../utils/tilt';
+
+const { handleTilt, handleTiltReset } = createTiltHandlers(8);
 
 const primarySkills = [
   {
@@ -84,22 +87,6 @@ const fadeInUp = {
     y: 0,
     transition: { delay: i * 0.08, duration: 0.7, ease: [0.16, 1, 0.3, 1] },
   }),
-};
-
-const handleTilt = (e) => {
-  const card = e.currentTarget;
-  const rect = card.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const centerX = rect.width / 2;
-  const centerY = rect.height / 2;
-  const rotateX = ((y - centerY) / centerY) * 8;
-  const rotateY = ((centerX - x) / centerX) * 8;
-  card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-};
-
-const handleTiltReset = (e) => {
-  e.currentTarget.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
 };
 
 const Skills = () => {

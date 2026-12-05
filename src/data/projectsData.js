@@ -158,7 +158,7 @@ export const projectsData = [
       database: 'SQLite (WAL Mode & CDC Triggers)',
       architecture: 'Local-First Asynchronous Actor Loop',
       license: 'MIT / Apache-2.0',
-      author: 'Karan Gupta (karan5028ji)'
+      author: 'Karan Gupta (kxrn-gupta)'
     },
     timeline: [
       {

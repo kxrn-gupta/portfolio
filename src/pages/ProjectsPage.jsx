@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projectsData } from '../data/projectsData';
 import { navigate } from '../utils/navigate';
+import { createTiltHandlers } from '../utils/tilt';
 import './ProjectsPage.css';
 
 const categories = ['All', 'System & Utility', 'AI & Systems', 'Web & Design', 'Enterprise & Media', 'Music & Sound'];
@@ -24,26 +25,19 @@ const cardVariants = {
   }),
 };
 
-const handleTilt = (e) => {
-  const card = e.currentTarget;
-  const rect = card.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const centerX = rect.width / 2;
-  const centerY = rect.height / 2;
-  const rotateX = ((y - centerY) / centerY) * 8;
-  const rotateY = ((centerX - x) / centerX) * 8;
-  card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-};
-
-const handleTiltReset = (e) => {
-  e.currentTarget.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
-};
+const { handleTilt, handleTiltReset } = createTiltHandlers(8);
 
 const ProjectsPage = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selected, setSelected] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -83,9 +77,10 @@ const ProjectsPage = () => {
 
   const handleCopy = (text, id, e) => {
     e.stopPropagation();
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text);
     setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopiedId(null), 2000);
   };
 
   return (
