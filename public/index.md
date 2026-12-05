@@ -128,4 +128,4 @@ As a music producer, Kxrn produces and engineers commercial records under his in
 - **Catalogue:** [https://kxrn.is-a.dev/projects](https://kxrn.is-a.dev/projects)
 - **Discography:** [https://kxrn.is-a.dev/music](https://kxrn.is-a.dev/music)
 - **Links Hub:** [https://kxrn.is-a.dev/links](https://kxrn.is-a.dev/links)
-- **Email:** Karan5028ji@gmail.com
+- **Email:** contact@kxrn.is-a.dev

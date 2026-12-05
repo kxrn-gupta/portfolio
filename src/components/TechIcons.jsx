@@ -231,55 +231,5 @@ export const BookOpenIcon = ({ size = 24, className = '' }) => (
   </svg>
 );
 
-export const renderEntityIcon = (key, size = 20, className = '') => {
-  switch (key) {
-    case 'win-optimizer-pro':
-    case 'Shazam':
-    case 'coderlegion':
-    case 'itechguides':
-      return <LightningIcon size={size} className={className} />;
-    case 'tauri-plugin-sync':
-      return <SyncDatabaseIcon size={size} className={className} />;
-    case 'swarmforge':
-    case 'copilot':
-      return <SwarmAgentIcon size={size} className={className} />;
-    case 'duskymoon-productions':
-    case 'DuskyMoon Productions Hub':
-      return <CrescentMoonIcon size={size} className={className} />;
-    case 'noir-studio':
-    case 'Noir Studio (NoirWear)':
-      return <LuxuryAtelierIcon size={size} className={className} />;
-    case 'sapne':
-    case 'MusicBrainz':
-    case 'Discogs':
-      return <MusicSingleIcon size={size} className={className} />;
-    case 'Spotify':
-    case 'Apple Music':
-    case 'Spotify Artist Profile':
-    case 'Apple Music Profile':
-      return <HeadphonesAudioIcon size={size} className={className} />;
-    case 'YouTube':
-    case 'YouTube Channel':
-      return <AudioEngineeringIcon size={size} className={className} />;
-    case 'Instagram Profile':
-      return <CameraInstagramIcon size={size} className={className} />;
-    case 'Book':
-      return <BookOpenIcon size={size} className={className} />;
-    case 'GitHub':
-    case 'GitHub Repositories':
-      return <CodeBracketIcon size={size} className={className} />;
-    case 'Azure':
-      return <RocketLaunchIcon size={size} className={className} />;
-    case 'Research':
-      return <AcademicCapIcon size={size} className={className} />;
-    case 'Press':
-      return <NewspaperIcon size={size} className={className} />;
-    case 'Writing':
-      return <PenEditorialIcon size={size} className={className} />;
-    default:
-      return <GlobeNetworkIcon size={size} className={className} />;
-  }
-};
-
 
 

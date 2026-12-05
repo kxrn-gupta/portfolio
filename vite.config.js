@@ -6,14 +6,4 @@ export default defineConfig({
   server: {
     open: true,
   },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'motion-vendor': ['framer-motion'],
-        },
-      },
-    },
-  },
 });

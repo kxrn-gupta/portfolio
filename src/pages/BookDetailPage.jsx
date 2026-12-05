@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { featuredBook } from '../data/booksData';
 import { navigate } from '../utils/navigate';
+import { BookOpenIcon } from '../components/TechIcons';
 import './BookDetailPage.css';
 
 const upsertMetaTag = (attrName, attrValue, content) => {
@@ -137,6 +138,9 @@ const BookDetailPage = () => {
 
   return (
     <div className="book-detail-page">
+      <div className="book-detail-spotlight" />
+      <div className="book-detail-beam" />
+
       <main className="book-detail-main">
         {/* Top Navigation & Breadcrumbs */}
         <div className="book-detail-nav">
@@ -193,6 +197,14 @@ const BookDetailPage = () => {
           </div>
 
           <div className="book-intro-column">
+            <div className="book-badge-row">
+              <span className="book-category-badge">
+                <BookOpenIcon size={14} />
+                <span>{book.badge}</span>
+              </span>
+              <span className="book-lang-badge">Language: {book.language} (hi)</span>
+            </div>
+
             <h1 className="book-main-title">{book.title}</h1>
 
             <p className="book-author-line">
@@ -204,8 +216,6 @@ const BookDetailPage = () => {
               <span>{book.format}</span>
               <span>·</span>
               <span>{book.pages} Pages</span>
-              <span>·</span>
-              <span>{book.language} ({book.inLanguage}) Poetry</span>
               <span>·</span>
               <span>Published {book.publicationDateFormatted}</span>
               <span>·</span>

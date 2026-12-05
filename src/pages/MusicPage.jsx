@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { musicReleases } from '../data/musicData';
 import { navigate } from '../utils/navigate';
-import { AudioEngineeringIcon, CrescentMoonIcon, renderEntityIcon } from '../components/TechIcons';
 import './MusicPage.css';
 
 const MusicPage = () => {
@@ -65,10 +64,7 @@ const MusicPage = () => {
         >
           <div className="music-badge-row">
             <span className="music-alias-badge">Alias: Kxrn</span>
-            <span className="music-label-badge">
-              <CrescentMoonIcon size={13} />
-              <span>DuskyMoon Productions</span>
-            </span>
+            <span className="music-label-badge">🌙 DuskyMoon Productions</span>
           </div>
 
           <h1 className="music-main-title">
@@ -87,7 +83,7 @@ const MusicPage = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.6 }}
         >
-          <div className="philosophy-icon"><AudioEngineeringIcon size={26} /></div>
+          <div className="philosophy-icon">🎛️</div>
           <div className="philosophy-content">
             <h2 className="philosophy-title">Studio Production &amp; Mastering DNA</h2>
             <p className="philosophy-desc">
@@ -179,7 +175,7 @@ const MusicPage = () => {
                             className="streaming-btn glass-card"
                             style={{ '--stream-accent': link.accent }}
                           >
-                            <span className="streaming-icon">{renderEntityIcon(link.platform, 18)}</span>
+                            <span className="streaming-icon">{link.icon}</span>
                             <span className="streaming-name">{link.ctaText}</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                               <line x1="7" y1="17" x2="17" y2="7" />
