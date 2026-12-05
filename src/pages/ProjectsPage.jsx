@@ -2,42 +2,27 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projectsData } from '../data/projectsData';
 import { navigate } from '../utils/navigate';
+import { renderEntityIcon } from '../components/TechIcons';
 import './ProjectsPage.css';
 
-const categories = ['All', 'System & Utility', 'AI & Systems', 'Web & Design', 'Enterprise & Media', 'Music & Sound'];
+const categories = ['All', 'System & Utility', 'AI & Systems', 'Enterprise & Media', 'Music & Sound'];
 
 const titleVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+    transition: { delay: i * 0.06, duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   }),
-};
-
-const handleTilt = (e) => {
-  const card = e.currentTarget;
-  const rect = card.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const centerX = rect.width / 2;
-  const centerY = rect.height / 2;
-  const rotateX = ((y - centerY) / centerY) * 8;
-  const rotateY = ((centerX - x) / centerX) * 8;
-  card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-};
-
-const handleTiltReset = (e) => {
-  e.currentTarget.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
 };
 
 const ProjectsPage = () => {
@@ -141,14 +126,11 @@ const ProjectsPage = () => {
               className="all-project-card glass-card"
               custom={index * 0.1}
               variants={cardVariants}
-              onMouseMove={handleTilt}
-              onMouseLeave={handleTiltReset}
               onClick={() => setSelected(project)}
               style={{ '--project-accent': project.accent }}
             >
-              <div className="project-card-accent" />
               <div className="project-header">
-                <span className="project-icon">{project.icon}</span>
+                <span className="project-icon">{renderEntityIcon(project.id, 22)}</span>
                 <span className="project-category-badge">{project.category}</span>
               </div>
               
@@ -249,9 +231,9 @@ const ProjectsPage = () => {
                 onClick={() => setSelected(null)}
                 aria-label="Close project details modal"
               >
-                ✕
+                Close
               </button>
-              <div className="modal-icon">{selected.icon}</div>
+              <div className="modal-icon">{renderEntityIcon(selected.id, 26)}</div>
               <h3 id={`all-project-modal-${selected.id}`} className="modal-title">{selected.title}</h3>
               <p className="modal-subtitle">{selected.subtitle}</p>
               <p className="modal-desc">{selected.longDescription}</p>

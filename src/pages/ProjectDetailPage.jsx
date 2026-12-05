@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { projectsData } from '../data/projectsData';
 import { navigate } from '../utils/navigate';
+import { renderEntityIcon, CheckMarkIcon } from '../components/TechIcons';
 import './ProjectDetailPage.css';
 
 const ProjectDetailPage = ({ projectId }) => {
@@ -105,7 +106,7 @@ const ProjectDetailPage = ({ projectId }) => {
           </div>
 
           <div className="project-title-cluster">
-            <span className="project-main-icon">{project.icon}</span>
+            <span className="project-main-icon">{renderEntityIcon(project.id, 30)}</span>
             <h1 className="project-main-title">{project.title}</h1>
           </div>
 
@@ -185,7 +186,7 @@ const ProjectDetailPage = ({ projectId }) => {
                 <ul className="highlights-list">
                   {project.highlights.map((item, idx) => (
                     <li key={idx} className="highlight-item">
-                      <span className="highlight-check">✓</span>
+                      <span className="highlight-check" aria-hidden="true"><CheckMarkIcon size={14} /></span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -289,8 +290,7 @@ const ProjectDetailPage = ({ projectId }) => {
         >
           <div className="related-section-header">
             <div>
-              <span className="related-section-label">INTERLINKED ECOSYSTEM</span>
-              <h2 className="related-section-title">Explore Related Architectures &amp; Works</h2>
+              <h2 className="related-section-title">Related Architectures &amp; Works</h2>
             </div>
             <a
               href="/projects"
@@ -324,7 +324,7 @@ const ProjectDetailPage = ({ projectId }) => {
                   style={{ '--related-accent': rel.accent }}
                 >
                   <div className="related-card-top">
-                    <span className="related-icon">{rel.icon}</span>
+                    <span className="related-icon">{renderEntityIcon(rel.id, 20)}</span>
                     <span className="related-category">{rel.category}</span>
                   </div>
                   <h3 className="related-title">{rel.title}</h3>

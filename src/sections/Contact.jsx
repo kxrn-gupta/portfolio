@@ -1,72 +1,41 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import emailjs from '@emailjs/browser';
-import {
-  HeadphonesAudioIcon,
-  CameraInstagramIcon,
-  CodeBracketIcon,
-  MusicSingleIcon,
-  GlobeNetworkIcon,
-  MailIcon,
-  PinLocationIcon
-} from '../components/TechIcons';
 import './Contact.css';
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 50 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.15, duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-  }),
-};
 
 const socialPlatforms = [
   {
     name: 'Spotify',
-    desc: 'Official Artist Profile (Alias: Kxrn)',
-    Icon: HeadphonesAudioIcon,
+    desc: 'Verified Artist (Alias: Kxrn)',
     url: 'https://open.spotify.com/artist/57sDiEfeHnIZX2g7gvPBR2',
-    color: '#1db954',
-  },
-  {
-    name: 'Instagram',
-    desc: '@kxrn_gupta · DuskyMoon & Aesthetics',
-    Icon: CameraInstagramIcon,
-    url: 'https://www.instagram.com/kxrn_gupta/',
-    color: '#e1306c',
   },
   {
     name: 'GitHub',
-    desc: 'Software Engineering & Dev Projects',
-    Icon: CodeBracketIcon,
+    desc: 'kxrn-gupta · Open Source & Systems',
     url: 'https://github.com/kxrn-gupta',
-    color: '#00c2ff',
-  },
-  {
-    name: 'MusicBrainz',
-    desc: 'Official Music Producer Entry',
-    Icon: MusicSingleIcon,
-    url: 'https://musicbrainz.org/artist/efbc6b4f-363b-4bbd-a5db-f4d4e8817607',
-    color: '#ba478f',
   },
   {
     name: 'Wikidata',
-    desc: 'Official Entity Page (Q141046426)',
-    Icon: GlobeNetworkIcon,
+    desc: 'Entity Q141046426',
     url: 'https://www.wikidata.org/wiki/Q141046426',
-    color: '#006699',
+  },
+  {
+    name: 'MusicBrainz',
+    desc: 'Producer & Release Credits',
+    url: 'https://musicbrainz.org/artist/efbc6b4f-363b-4bbd-a5db-f4d4e8817607',
+  },
+  {
+    name: 'Instagram',
+    desc: '@kxrn_gupta · Studio Updates',
+    url: 'https://www.instagram.com/kxrn_gupta/',
   },
   {
     name: 'Google Knowledge Panel',
-    desc: 'Official Google Entity Node',
-    Icon: GlobeNetworkIcon,
+    desc: 'Verified Entity (/g/11yd1j6j51)',
     url: 'https://share.google/5AfjCZgxu7EtcNFup',
-    color: '#4285F4',
   },
 ];
 
-// XSS Input Sanitizer Helper
 const sanitizeInput = (str) => {
   if (typeof str !== 'string') return '';
   return str.replace(/<[^>]*>?/gm, '').trim();
@@ -74,10 +43,10 @@ const sanitizeInput = (str) => {
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [honeypot, setHoneypot] = useState(''); // Bot trap — must stay empty
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [toast, setToast] = useState(null); // { type: 'success' | 'error', text: '' }
+  const [toast, setToast] = useState(null);
   const [cooldown, setCooldown] = useState(0);
 
   const validateField = (name, value) => {
@@ -107,7 +76,6 @@ const Contact = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
 
-    // Real-time validation clearance
     if (errors[name]) {
       const fieldError = validateField(name, value);
       setErrors((prev) => ({ ...prev, [name]: fieldError }));
@@ -116,13 +84,8 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (honeypot || cooldown > 0 || isSubmitting) return;
 
-    // Bot trap: if the hidden honeypot field was filled, silently drop the submission
-    if (honeypot) return;
-
-    if (cooldown > 0 || isSubmitting) return;
-
-    // Validate all fields
     const newErrors = {
       name: validateField('name', formData.name),
       email: validateField('email', formData.email),
@@ -131,8 +94,21 @@ const Contact = () => {
 
     if (newErrors.name || newErrors.email || newErrors.message) {
       setErrors(newErrors);
-      setToast({ type: 'error', text: 'Please resolve the highlighted form errors before submitting.' });
+      setToast({ type: 'error', text: 'Please resolve the highlighted fields before sending.' });
       setTimeout(() => setToast(null), 4000);
+      return;
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setToast({
+        type: 'error',
+        text: 'Direct form keys are unavailable in this environment. Email Karan5028ji@gmail.com directly.',
+      });
+      setTimeout(() => setToast(null), 6000);
       return;
     }
 
@@ -149,12 +125,7 @@ const Contact = () => {
       message: sanitizeInput(formData.message),
     };
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
     try {
-      // Initialize SDK
       try {
         emailjs.init(publicKey);
       } catch (initErr) {
@@ -162,8 +133,6 @@ const Contact = () => {
       }
 
       let success = false;
-
-      // Strategy 1: @emailjs/browser SDK
       try {
         const res = await emailjs.send(serviceId, templateId, templateParams, publicKey);
         if (res.status === 200 || res.text === 'OK') {
@@ -173,7 +142,6 @@ const Contact = () => {
         console.warn('SDK send failed, attempting direct EmailJS REST API fallback...', sdkErr);
       }
 
-      // Strategy 2: Direct EmailJS REST API (Bulletproof Fallback)
       if (!success) {
         const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
           method: 'POST',
@@ -194,10 +162,9 @@ const Contact = () => {
         }
       }
 
-      setToast({ type: 'success', text: '✓ Message sent successfully! I will get back to you shortly.' });
+      setToast({ type: 'success', text: 'Message sent. I will reply shortly.' });
       setFormData({ name: '', email: '', message: '' });
 
-      // Start 15-second rate limiting cooldown
       setCooldown(15);
       const timer = setInterval(() => {
         setCooldown((prev) => {
@@ -208,11 +175,10 @@ const Contact = () => {
           return prev - 1;
         });
       }, 1000);
-
     } catch (err) {
       console.error('EmailJS Error Detail:', err);
       const errMsg = err?.text || err?.message || 'Failed to send message.';
-      setToast({ type: 'error', text: `${errMsg} Please try again or email directly.` });
+      setToast({ type: 'error', text: `${errMsg} Please email Karan5028ji@gmail.com directly.` });
     } finally {
       setIsSubmitting(false);
       setTimeout(() => setToast(null), 6000);
@@ -220,35 +186,20 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section contact">
+    <section id="contact" className="section contact" aria-label="Contact and Verified Platforms">
       <div className="container">
-        <motion.div
-          className="section-title"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          variants={fadeInUp}
-        >
-          <h2>Let's <span className="gradient-text">Connect</span></h2>
-        </motion.div>
-        <div className="contact-grid">
-          <motion.form
-            className="contact-form glass-card"
-            onSubmit={handleSubmit}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
-            custom={0.1}
-            variants={fadeInUp}
-            noValidate
-          >
-            {/* Animated Toast Notification Banner */}
+        <div className="section-title">
+          <h2>Direct Contact</h2>
+        </div>
+
+        <div className="contact-editorial-grid">
+          <form className="contact-form-surface" onSubmit={handleSubmit} noValidate>
             <AnimatePresence>
               {toast && (
                 <motion.div
-                  initial={{ opacity: 0, y: -15, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -15, scale: 0.95 }}
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
                   className={`toast-banner toast-banner--${toast.type}`}
                 >
                   {toast.text}
@@ -256,7 +207,6 @@ const Contact = () => {
               )}
             </AnimatePresence>
 
-            {/* Honeypot: hidden from real users, catches bots that auto-fill forms */}
             <input
               type="text"
               name="website"
@@ -314,7 +264,7 @@ const Contact = () => {
                 name="message"
                 id="contact-message"
                 rows="5"
-                placeholder="Tell me about your project or inquiry..."
+                placeholder="Tell me about your project, booking, or collaboration..."
                 value={formData.message}
                 onChange={handleChange}
                 aria-invalid={!!errors.message}
@@ -333,66 +283,43 @@ const Contact = () => {
               className="btn btn-primary contact-submit"
               disabled={isSubmitting || cooldown > 0}
             >
-              {isSubmitting
-                ? 'Sending...'
-                : cooldown > 0
-                ? `Wait ${cooldown}s`
-                : 'Send Message'}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+              {isSubmitting ? 'Sending...' : cooldown > 0 ? `Wait ${cooldown}s` : 'Send Message →'}
             </button>
-          </motion.form>
+          </form>
 
-          <motion.div
-            className="contact-info-wrapper"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
-            custom={0.3}
-            variants={fadeInUp}
-          >
-            <div className="direct-meta-box glass-card">
-              <div className="meta-item">
-                <span className="meta-icon"><MailIcon size={18} /></span>
-                <div>
-                  <span className="meta-label">Email</span>
-                  <a href="mailto:Karan5028ji@gmail.com" className="meta-val">Karan5028ji@gmail.com</a>
-                </div>
+          <div className="contact-channels-col">
+            <div className="direct-channel-rows">
+              <div className="direct-channel-row">
+                <span className="channel-k">Email</span>
+                <a href="mailto:Karan5028ji@gmail.com" className="channel-v">
+                  Karan5028ji@gmail.com
+                </a>
               </div>
-              <div className="meta-item">
-                <span className="meta-icon"><PinLocationIcon size={18} /></span>
-                <div>
-                  <span className="meta-label">Location</span>
-                  <span className="meta-val">New Delhi, India</span>
-                </div>
+              <div className="direct-channel-row">
+                <span className="channel-k">Based in</span>
+                <span className="channel-v">New Delhi, India</span>
               </div>
             </div>
 
-            <h3 className="social-heading">Platforms &amp; Socials</h3>
-            <p className="social-subtext">Connect across development, music releases, and creative media.</p>
-            <div className="social-3d-grid">
-              {socialPlatforms.map((platform) => {
-                const IconComponent = platform.Icon;
-                return (
+            <div className="verified-platforms-list">
+              <h3 className="platforms-subheading">Verified Channels</h3>
+              <div className="platform-rows">
+                {socialPlatforms.map((platform) => (
                   <a
                     key={platform.name}
                     href={platform.url}
                     target="_blank"
                     rel="me noopener noreferrer"
-                    className="social-3d-card glass-card"
-                    style={{ '--platform-accent': platform.color }}
+                    className="platform-link-row"
                   >
-                    <div className="social-3d-icon">
-                      <IconComponent size={20} />
-                    </div>
-                    <div className="social-3d-info">
-                      <span className="social-3d-name">{platform.name}</span>
-                      <span className="social-3d-desc">{platform.desc}</span>
-                    </div>
+                    <span className="platform-row-name">{platform.name}</span>
+                    <span className="platform-row-desc">{platform.desc}</span>
+                    <span className="platform-row-arrow" aria-hidden="true">↗</span>
                   </a>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

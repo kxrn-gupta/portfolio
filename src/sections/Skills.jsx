@@ -1,172 +1,135 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import {
-  ReactIcon,
-  PythonIcon,
-  CppIcon,
-  ThreejsIcon,
-  TailwindIcon,
-  JavaScriptIcon,
-  AudioEngineeringIcon,
-  TerminalSystemsIcon,
-} from '../components/TechIcons';
 import './Skills.css';
 
-const primarySkills = [
+const ledgerRows = [
   {
-    name: 'Autonomous AI & Swarms',
-    Icon: PythonIcon,
-    tag: 'SwarmForge Core',
-    desc: 'Multi-agent orchestration, autonomous subagent delegation, local LLM tooling, and prompt hierarchies.',
-    accent: '#38bdf8',
+    domain: 'Open Source',
+    title: 'Tauri Core Plugins',
+    detail: 'Rank #6 Worldwide',
+    url: 'https://github.com/tauri-apps/plugins-workspace/graphs/contributors',
   },
   {
-    name: 'Performance & Systems',
-    Icon: CppIcon,
-    tag: 'winget Published',
-    desc: 'High-performance C++ utilities, memory optimization, and Microsoft Windows Package Manager deployment.',
-    accent: '#34d399',
+    domain: 'Systems OS',
+    title: 'Microsoft PowerToys',
+    detail: 'Merged Contributor',
+    url: 'https://github.com/microsoft/PowerToys',
   },
   {
-    name: '3D WebGL & Shaders',
-    Icon: ThreejsIcon,
-    tag: 'Spatial Experience',
-    desc: 'Custom GLSL shaders, Three.js spatial viewports, particle physics, and hardware-accelerated canvas.',
-    accent: '#38bdf8',
+    domain: 'Distribution',
+    title: 'Microsoft winget Registry',
+    detail: 'Win-Optimizer-Pro',
+    url: 'https://winstall.app/apps/karan5028ji.WinOptimizerPro',
   },
   {
-    name: 'Modern Web Architecture',
-    Icon: ReactIcon,
-    tag: 'Production Core',
-    desc: 'Scalable React applications, decoupled state management, SPA routing, and Framer Motion micro-physics.',
-    accent: '#38bdf8',
+    domain: 'AI Credential',
+    title: 'Microsoft Copilot Studio',
+    detail: 'Signed by Satya Nadella',
+    url: 'https://learn.microsoft.com/en-us/users/chitreshgupta-2826/credentials/E33784E386894D86',
   },
   {
-    name: 'Audio Engineering & DSP',
-    Icon: AudioEngineeringIcon,
-    tag: 'DuskyMoon Studio',
-    desc: 'FL Studio audio pipeline, multi-band dynamics, spectral mixing, mastering, and spatial soundscapes.',
-    accent: '#ec4899',
+    domain: 'Computer Science',
+    title: 'Harvard University CS50 AI',
+    detail: 'Verified Certificate',
+    url: 'https://cs50.harvard.edu/certificates/ab707528-9255-4c2f-afa0-9fe5e7d4e45e',
+    groupBreak: true,
   },
   {
-    name: 'Terminal & CLI Tooling',
-    Icon: TerminalSystemsIcon,
-    tag: 'Systems Logic',
-    desc: 'Windows Terminal, PowerShell scripting, Git automation, and reproducible environment builds.',
-    accent: '#fbbf24',
+    domain: 'Programming',
+    title: 'Harvard University CS50P',
+    detail: 'Python Architecture',
+    url: 'https://cs50.harvard.edu/certificates/27e93e59-72dd-4da4-ba83-b8a487f5efd1',
   },
   {
-    name: 'Tailwind & Design Systems',
-    Icon: TailwindIcon,
-    tag: 'UI Aesthetics',
-    desc: 'Utility-first CSS architecture, dark-mode design systems, glassmorphism, and fluid responsive layouts.',
-    accent: '#38bdf8',
+    domain: 'Local AI Stack',
+    title: 'Multi-Agent Systems',
+    detail: 'Python, Rust & Ollama',
   },
   {
-    name: 'JavaScript / ESNext',
-    Icon: JavaScriptIcon,
-    tag: 'Async Engines',
-    desc: 'Modern asynchronous JavaScript, Web APIs, DOM performance optimization, and event pipelines.',
-    accent: '#facc15',
+    domain: 'Desktop Stack',
+    title: 'Tauri v2 & SQLite CDC',
+    detail: 'C++20, Win32 & React',
+  },
+  {
+    domain: 'Audio DSP',
+    title: 'FL Studio 21 Mastering',
+    detail: '-14 LUFS · 24-Bit/48kHz',
+    groupBreak: true,
+  },
+  {
+    domain: 'Research ID',
+    title: 'ORCID Academic Record',
+    detail: '0009-0005-5460-2941',
+    url: 'https://orcid.org/0009-0005-5460-2941',
   },
 ];
-
-const secondarySkills = [
-  'FL Studio 21', 'Acoustic Balancing', 'Sound Mastering',
-  'Multi-Agent Decomposition', 'O.D.I.N. Assistant', 'winget Registry',
-  'Three.js Fiber', 'Framer Motion', 'Git Worktrees', 'Vercel Deployment', 'Low-Latency Audio'
-];
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-  }),
-};
-
-const handleTilt = (e) => {
-  const card = e.currentTarget;
-  const rect = card.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const centerX = rect.width / 2;
-  const centerY = rect.height / 2;
-  const rotateX = ((y - centerY) / centerY) * 8;
-  const rotateY = ((centerX - x) / centerX) * 8;
-  card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-};
-
-const handleTiltReset = (e) => {
-  e.currentTarget.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
-};
 
 const Skills = () => {
   return (
-    <section id="skills" className="section skills">
+    <section id="skills" className="section credentials-ledger" aria-label="Technical Craft and Verified Credentials">
       <div className="container">
-        <motion.div
-          className="section-title"
-          initial="hidden"
-          whileInView="visible"
+        <motion.h2
+          className="ledger-headline"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          variants={fadeInUp}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h2>Technical &amp; <span className="gradient-text">Sonic Craft</span></h2>
-        </motion.div>
-        
-        <motion.div
-          className="skills-grid"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-        >
-          {primarySkills.map((skill, index) => {
-            const IconComponent = skill.Icon;
-            return (
-              <motion.div
-                key={skill.name}
-                className="skill-card glass-card"
-                custom={index * 0.08}
-                variants={fadeInUp}
-                onMouseMove={handleTilt}
-                onMouseLeave={handleTiltReset}
-                style={{ '--skill-accent': skill.accent }}
-              >
-                <div className="skill-card-glow" />
-                <div className="skill-card-top">
-                  <div className="skill-icon-plate">
-                    <IconComponent size={24} className="skill-svg-icon" />
-                  </div>
-                  <span className="skill-status-tag">{skill.tag}</span>
-                </div>
-                <h3 className="skill-name">{skill.name}</h3>
-                <p className="skill-desc">{skill.desc}</p>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+          Built for local silicon
+          <br />
+          and quiet studio rooms.
+        </motion.h2>
 
-        <motion.div
-          className="skills-marquee-wrapper"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-        >
-          <div className="marquee-label">Production Tooling, Audio Engines &amp; Workflows</div>
-          <div className="marquee-container">
-            <div className="marquee-track">
-              {[...secondarySkills, ...secondarySkills].map((skill, i) => (
-                <span key={i} className="marquee-item">
-                  {skill}
-                  <span className="marquee-dot">◆</span>
-                </span>
+        <div className="ledger-layout">
+          {/* Left Architectural Photo Anchor */}
+          <motion.div
+            className="ledger-photo-col"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <img
+              src="/media/brutalism.jpg"
+              alt="Monolithic concrete facade reflecting structural clarity in software systems"
+              width="1024"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+              className="ledger-photo"
+            />
+          </motion.div>
+
+          {/* Pushed-Right Editorial Ledger */}
+          <div className="ledger-table-col">
+            <div className="ledger-heading-marker">Credentials</div>
+            <div className="ledger-rows" role="list">
+              {ledgerRows.map((row) => (
+                <div
+                  key={row.title}
+                  role="listitem"
+                  className={`ledger-row ${row.groupBreak ? 'ledger-row--spaced' : ''}`}
+                >
+                  <span className="ledger-domain">{row.domain}</span>
+                  <span className="ledger-title">{row.title}</span>
+                  {row.url ? (
+                    <a
+                      href={row.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ledger-detail ledger-detail--link"
+                    >
+                      <span>{row.detail}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <span className="ledger-detail">{row.detail}</span>
+                  )}
+                </div>
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

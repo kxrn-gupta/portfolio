@@ -1,35 +1,22 @@
-/* Apple VisionOS / iOS Settings Inspired Bio Links Styling */
 .links-page {
   min-height: 100dvh;
   width: 100%;
-  background: #000000;
-  color: #ffffff;
+  background: var(--bg);
+  color: var(--ink);
   position: relative;
   overflow-x: hidden;
   padding: 48px 16px 64px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
-  -webkit-font-smoothing: antialiased;
 }
 
 .links-glow--ambient {
-  position: fixed;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.04), transparent 70%);
-  top: -80px;
-  left: 50%;
-  transform: translateX(-50%);
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .links-container {
-  max-width: 440px;
+  max-width: 480px;
   width: 100%;
   margin: 0 auto;
   position: relative;
@@ -39,7 +26,6 @@
   align-items: center;
 }
 
-/* Apple Profile Header */
 .links-header {
   text-align: center;
   margin-bottom: 32px;
@@ -59,9 +45,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 20%;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  display: block;
 }
 
 .verified-badge {
@@ -71,59 +57,48 @@
   z-index: 3;
   width: 22px;
   height: 22px;
-  background: #ffffff;
-  color: #000000;
-  font-size: 0.75rem;
-  font-weight: 900;
+  background: var(--accent);
+  color: var(--accent-ink);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .links-name {
-  font-size: 1.85rem;
+  font-size: var(--step-lead);
   font-weight: 700;
-  letter-spacing: -0.5px;
   margin-bottom: 6px;
   display: flex;
   align-items: baseline;
   justify-content: center;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .links-dot {
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 2rem;
+  color: var(--accent);
 }
 
 .links-tagline {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: var(--step-small);
   font-weight: 500;
-  letter-spacing: 0.5px;
-  color: #86868b;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  color: var(--ink-muted);
+  background: var(--surface);
   padding: 5px 16px;
-  border-radius: 50px;
   margin-bottom: 14px;
 }
 
 .links-bio {
-  font-size: 0.88rem;
-  font-weight: 400;
-  color: #86868b;
-  line-height: 1.5;
+  font-size: var(--step-small);
+  color: var(--ink-muted);
+  line-height: 1.55;
   margin-bottom: 18px;
   max-width: 360px;
 }
 
 .links-bio strong {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -131,25 +106,20 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78rem;
+  font-size: var(--step-small);
   font-weight: 500;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  padding: 7px 16px;
-  border-radius: 50px;
-  transition: all 0.2s ease;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 7px 14px;
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
   text-decoration: none;
 }
 
 .portfolio-pill:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: var(--surface-2);
+  color: var(--accent);
 }
 
-/* Links Stack & Apple Settings Inset Boxes */
 .links-stack {
   width: 100%;
   display: flex;
@@ -166,23 +136,19 @@
 }
 
 .group-title {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #86868b;
-  padding-left: 14px;
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding-left: 6px;
 }
 
 .apple-group-box {
   width: 100%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border-radius: 18px;
+  background: var(--surface);
   overflow: hidden;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .apple-link-row {
@@ -191,20 +157,24 @@
   gap: 14px;
   padding: 14px 16px;
   text-decoration: none;
-  color: #ffffff;
-  transition: background-color 0.2s ease;
+  color: var(--ink);
+  background: var(--surface);
+  transition: background-color var(--t-hover) ease;
   cursor: pointer;
 }
 
+.apple-link-row:hover {
+  background: var(--surface-2);
+}
+
 .apple-row-icon {
-  font-size: 1.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -217,75 +187,43 @@
 }
 
 .apple-row-title {
-  font-size: 0.95rem;
+  font-size: var(--step-body);
   font-weight: 600;
-  color: #ffffff;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .apple-row-desc {
-  font-size: 0.78rem;
-  font-weight: 400;
-  color: #86868b;
+  font-size: var(--step-small);
+  color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .apple-row-chevron {
-  color: #86868b;
+  color: var(--ink-muted);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.apple-link-row:hover .apple-row-chevron {
-  color: #ffffff;
-  transform: translateX(2px);
 }
 
 .apple-row-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.06);
-  margin-left: 66px;
+  display: none;
 }
 
-/* Footer */
 .links-footer {
   text-align: center;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: #86868b;
+  font-size: var(--step-small);
+  color: var(--ink-muted);
 }
 
 .footer-subtext {
-  font-size: 0.7rem;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.25);
+  font-size: var(--step-small);
+  color: var(--ink-muted);
   margin-top: 4px;
   display: block;
-}
-
-@media (max-width: 480px) {
-  .links-page {
-    padding: 32px 14px 44px;
-  }
-  .avatar-wrapper {
-    width: 88px;
-    height: 88px;
-  }
-  .links-name {
-    font-size: 1.65rem;
-  }
-  .apple-link-row {
-    padding: 12px 14px;
-  }
-  .apple-row-divider {
-    margin-left: 62px;
-  }
 }

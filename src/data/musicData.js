@@ -28,43 +28,37 @@ export const musicReleases = [
         platform: 'Spotify',
         url: 'https://open.spotify.com/artist/57sDiEfeHnIZX2g7gvPBR2',
         ctaText: 'Stream on Spotify',
-        icon: '🎧',
         accent: '#1db954'
       },
       {
         platform: 'Apple Music',
         url: 'https://music.apple.com/artist/1816229675',
         ctaText: 'Listen on Apple Music',
-        icon: '🍎',
         accent: '#fa243c'
       },
       {
         platform: 'YouTube',
         url: 'https://www.youtube.com/@Kxrn_Gupta',
         ctaText: 'Watch on YouTube',
-        icon: '📺',
         accent: '#ff0000'
       },
       {
         platform: 'Shazam',
         url: 'https://www.shazam.com/en-us/artist/kxrn-gupta/1816229675',
         ctaText: 'Listen on Shazam',
-        icon: '⚡',
         accent: '#0088ff'
       },
       {
         platform: 'MusicBrainz',
         url: 'https://musicbrainz.org/artist/efbc6b4f-363b-4bbd-a5db-f4d4e8817607',
         ctaText: 'MusicBrainz Discography',
-        icon: '🎵',
         accent: '#ba478f'
       },
       {
         platform: 'Discogs',
         url: 'https://www.discogs.com/artist/18300963-kxrn-gupta',
         ctaText: 'Discogs Master (18300963)',
-        icon: '💿',
-        accent: '#333333'
+        accent: '#f59e0b'
       }
     ]
   }

@@ -1,532 +1,272 @@
 .projects {
-  position: relative;
+  background-color: var(--bg);
 }
 
-/* ==========================================================================
-   Projects Bento Grid v2.0 Architecture
-   ========================================================================== */
-.projects-bento-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.projects-top-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: 24px;
-  position: relative;
-  z-index: 5;
+  margin-bottom: clamp(40px, 5vw, 64px);
+  flex-wrap: wrap;
 }
 
-/* Legacy fallback support */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  position: relative;
-  z-index: 5;
+.projects-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-/* ==========================================================================
-   Bento Grid v2.0 Asymmetric Architecture
-   Row 1: Tile 1 (2 Columns) + Tile 2 (1 Column)
-   Row 2: Tile 3 (1 Column)  + Tile 4 (2 Columns)
-   Row 3: Tile 5 (2 Columns) + Tile 6 (1 Column)
-   Expanded: Seamless alternating flow
-   ========================================================================== */
-.project-bento-tile--1 {
-  grid-column: span 2;
+.project-filter-tab {
+  font-size: var(--step-small);
+  font-weight: 500;
+  color: var(--ink-muted);
+  background-color: var(--surface);
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
 }
 
-.project-bento-tile--1 .project-title {
-  font-size: 1.55rem;
-  line-height: 1.25;
+.project-filter-tab:hover {
+  color: var(--ink);
+  background-color: var(--surface-2);
 }
 
-.project-bento-tile--2 {
-  grid-column: span 1;
+.project-filter-tab--active {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
-.project-bento-tile--3 {
-  grid-column: span 1;
+.project-filter-tab--active:hover {
+  background-color: var(--accent);
+  color: var(--accent-ink);
 }
 
-.project-bento-tile--4 {
-  grid-column: span 2;
-}
-
-.project-bento-tile--4 .project-title {
-  font-size: 1.45rem;
-}
-
-.project-bento-tile--5 {
-  grid-column: span 2;
-}
-
-.project-bento-tile--5 .project-title {
-  font-size: 1.45rem;
-}
-
-.project-bento-tile--6 {
-  grid-column: span 1;
-}
-
-.project-bento-tile--standard {
-  grid-column: span 1;
-}
-
-/* ==========================================================================
-   Project Card Internal Styling
-   ========================================================================== */
-.project-card {
-  padding: 34px 30px;
-  cursor: pointer;
-  position: relative;
-  z-index: 6;
-  overflow: hidden;
-  background: #0d0e17;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-md);
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-  will-change: transform;
+.projects-editorial-list {
   display: flex;
   flex-direction: column;
+  gap: 12px;
 }
 
-.project-card:hover {
-  background: #121420;
-  border-color: rgba(56, 189, 248, 0.4);
+.project-row-band {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  gap: var(--gutter);
+  padding: clamp(24px, 3vw, 36px);
+  background-color: var(--surface);
+  cursor: pointer;
+  align-items: start;
+  transition: background-color var(--t-hover) ease;
 }
 
-.project-card-accent {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--project-accent, var(--accent-blue));
-  opacity: 0;
-  transition: opacity 0.4s ease;
+.project-row-band:hover {
+  background-color: var(--surface-2);
 }
 
-.project-card:hover .project-card-accent {
-  opacity: 1;
-}
-
-.project-header {
+.project-row-meta {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.project-icon {
-  font-size: 2rem;
-}
-
-.project-number {
-  font-family: var(--font-heading);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-.project-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--text-primary);
-  line-height: 1.3;
-}
-
-.project-subtitle {
-  font-size: var(--text-xs);
-  color: var(--accent-blue);
-  font-weight: 500;
-  margin-bottom: 16px;
-}
-
-.project-desc {
-  font-size: var(--text-base);
-  color: var(--text-secondary);
-  line-height: 1.65;
-  margin-bottom: 20px;
-  flex: 1;
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.project-tag {
-  font-size: var(--text-xs);
+.project-row-cat {
+  font-size: var(--step-small);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  padding: 5px 12px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--glass-border);
-  color: var(--text-secondary);
+  color: var(--accent);
 }
 
-.project-cta-group {
+.project-row-status {
+  font-size: var(--step-small);
+  color: var(--ink-muted);
+}
+
+.project-row-main {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
-  flex-wrap: wrap;
-  margin-top: auto;
-  padding-top: 16px;
 }
 
-.project-cta {
+.project-row-title {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.project-row-title a:hover {
+  color: var(--accent);
+}
+
+.project-row-subtitle {
+  font-size: var(--step-small);
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.project-row-desc {
+  font-size: var(--step-body);
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+.terminal-install-inline {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--accent-blue);
-  padding: 6px 16px;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  border-radius: var(--radius-full);
-  width: fit-content;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.project-card:hover .project-cta {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: var(--accent-blue);
-  color: #ffffff;
-  gap: 12px;
-}
-
-.project-cta--prelaunch {
-  color: #f1f5f9 !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-}
-
-.project-cta--prelaunch:hover {
-  background: rgba(255, 255, 255, 0.12) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  color: #ffffff !important;
-}
-
-/* ==========================================================================
-   Terminal Install Block
-   ========================================================================== */
-.terminal-install-block {
-  margin-top: 8px;
-  margin-bottom: 20px;
-  width: 100%;
-}
-
-.terminal-label {
-  font-size: var(--text-xs);
-  color: var(--text-secondary);
-  text-transform: none;
-  letter-spacing: 0.5px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.terminal-box {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  background: rgba(8, 12, 20, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  gap: 16px;
   padding: 10px 14px;
+  background-color: var(--bg);
   border-radius: var(--radius-sm);
-  overflow-x: auto;
-  gap: 12px;
-  transition: border-color 0.25s ease;
+  margin-top: 6px;
+  max-width: fit-content;
 }
 
-.terminal-box:hover {
-  border-color: rgba(56, 189, 248, 0.4);
-}
-
-code.terminal-cmd {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.88rem;
-  color: #4ade80;
-  white-space: nowrap;
+.terminal-cmd {
+  font-size: var(--step-small);
+  color: var(--ink);
 }
 
 .terminal-cmd span {
-  color: #64748b;
+  color: var(--accent);
   margin-right: 6px;
-  user-select: none;
 }
 
 .terminal-copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: var(--text-primary);
-  padding: 8px 16px;
-  min-height: 38px;
-  border-radius: var(--radius-sm);
-  font-size: var(--text-xs);
+  font-size: var(--step-small);
   font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  flex-shrink: 0;
+  color: var(--accent);
+  padding: 4px 10px;
+  background-color: var(--surface);
+  border-radius: var(--radius-sm);
 }
 
 .terminal-copy-btn:hover {
-  background: rgba(56, 189, 248, 0.18);
-  color: #ffffff;
-  border-color: var(--accent-blue);
+  background-color: var(--accent);
+  color: var(--accent-ink);
 }
 
-/* ==========================================================================
-   Projects Show More CTA (Bento Grid v2.0 Luxury Styling)
-   ========================================================================== */
-.projects-more-container {
+.project-row-actions {
   display: flex;
-  justify-content: center;
-  margin-top: 44px;
-  position: relative;
-  z-index: 10;
-}
-
-.projects-actions-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.btn-show-more {
-  display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 10px;
-  padding: 13px 30px;
-  border-radius: var(--radius-full);
-  background: #0d0e17;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #ffffff;
-  font-weight: 600;
-  font-size: var(--text-sm);
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-  font-family: inherit;
 }
 
-.btn-show-more:hover {
-  background: #141624;
-  border-color: var(--accent-blue);
-  transform: translateY(-2px);
-  color: var(--accent-blue);
-}
-
-.btn-catalog-link {
+.project-link-primary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 13px 26px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--text-secondary);
+  gap: 6px;
+  font-size: var(--step-small);
   font-weight: 600;
-  font-size: var(--text-sm);
-  text-decoration: none;
-  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  font-family: inherit;
+  color: var(--ink);
 }
 
-.btn-catalog-link:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #ffffff;
-  transform: translateY(-2px);
+.project-link-primary:hover {
+  color: var(--accent);
 }
 
-.show-more-chevron {
-  transition: transform 0.3s ease;
-}
-
-.chevron-up {
-  transform: rotate(180deg);
-}
-
-.chevron-down {
-  transform: rotate(0deg);
-}
-
-/* Quick-Index Directory */
-.projects-quick-directory {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
-  padding: 12px 20px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-full);
-}
-
-.quick-dir-label {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  font-weight: 500;
-  letter-spacing: 0.5px;
-}
-
-.quick-dir-tags {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.quick-dir-tag {
+.project-link-ext {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--glass-border);
-  color: var(--text-secondary);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  text-decoration: none;
-  transition: all 0.2s ease;
+  gap: 6px;
+  font-size: var(--step-small);
+  color: var(--ink-muted);
 }
 
-.quick-dir-tag:hover {
-  background: rgba(56, 189, 248, 0.1);
-  border-color: var(--accent-blue);
-  color: #ffffff;
-  transform: translateY(-1px);
+.project-link-ext:hover {
+  color: var(--ink);
 }
 
-/* ==========================================================================
-   Modal Dialog Styling
-   ========================================================================== */
+.projects-catalogue-footer {
+  margin-top: 36px;
+}
+
+/* Modal Dialog (True Overlay — Elevation Allowed) */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  background: rgba(0, 0, 0, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(8, 8, 13, 0.85);
-  backdrop-filter: blur(10px);
   padding: 24px;
+  z-index: 2000;
 }
 
 .modal-content {
-  max-width: 580px;
   width: 100%;
-  padding: 40px 36px;
+  max-width: 640px;
+  background-color: var(--surface);
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: var(--radius-md);
   position: relative;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--glass-border-hover);
-  border-radius: var(--radius-lg, 16px);
 }
 
 .modal-close {
   position: absolute;
-  top: 16px;
-  right: 20px;
-  font-size: 1.2rem;
-  color: var(--text-muted);
-  transition: color 0.3s;
-  cursor: pointer;
-  background: none;
-  border: none;
+  top: 24px;
+  right: 24px;
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 6px 12px;
+  background-color: var(--surface-2);
 }
 
 .modal-close:hover {
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
-.modal-icon {
-  font-size: 3rem;
-  margin-bottom: 20px;
+.modal-category {
+  display: block;
+  font-size: var(--step-small);
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 10px;
 }
 
 .modal-title {
-  font-size: 1.8rem;
+  font-size: var(--step-head);
+  color: var(--ink);
   margin-bottom: 8px;
 }
 
 .modal-subtitle {
-  font-size: 0.9rem;
-  color: var(--accent-blue);
-  font-weight: 500;
-  margin-bottom: 24px;
+  font-size: var(--step-small);
+  color: var(--ink-muted);
+  margin-bottom: 20px;
 }
 
 .modal-desc {
-  font-size: 0.95rem;
+  font-size: var(--step-body);
   color: var(--text-secondary);
-  line-height: 1.8;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
-.modal-tags {
+.modal-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
+  justify-content: flex-end;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
-@media (max-width: 992px) {
-  .projects-bento-grid,
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .project-bento-tile--1,
-  .project-bento-tile--2,
-  .project-bento-tile--3,
-  .project-bento-tile--4,
-  .project-bento-tile--5,
-  .project-bento-tile--6,
-  .project-bento-tile--standard {
-    grid-column: span 1;
-  }
-}
-
-@media (max-width: 640px) {
-  .projects-bento-grid,
-  .projects-grid {
+@media (max-width: 960px) {
+  .project-row-band {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
-  .project-card {
-    padding: 24px 20px;
+
+  .project-row-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
   }
-  .modal-content {
-    padding: 32px 24px;
-  }
-  .terminal-box {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .terminal-copy-btn {
-    align-self: flex-end;
-  }
-  .projects-actions-row {
-    flex-direction: column;
-    width: 100%;
-  }
-  .btn-show-more,
-  .btn-catalog-link {
-    width: 100%;
-    justify-content: center;
+
+  .project-row-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
   }
 }

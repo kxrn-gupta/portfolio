@@ -13,7 +13,6 @@ export const projectsData = [
     externalUrl: 'https://github.com/kxrn-gupta/Win-Optimizer-Pro',
     ctaText: 'View on GitHub & Registry',
     tags: ['C++', 'Windows CLI', 'winget', 'System Utility', 'Win32 API'],
-    icon: '⚡',
     accent: '#22c55e',
     featured: true,
     highlights: [
@@ -28,7 +27,7 @@ export const projectsData = [
       platform: 'Windows 10 / Windows 11 (x64 / ARM64)',
       distribution: 'Microsoft winget / GitHub Releases',
       license: 'MIT Open Source',
-      author: 'Karan Gupta (karan5028ji)'
+      author: 'Karan Gupta (kxrn-gupta)'
     },
     timeline: [
       {
@@ -56,7 +55,6 @@ export const projectsData = [
     externalUrl: 'https://duskymoon.vercel.app',
     ctaText: 'Visit DuskyMoon Hub',
     tags: ['CEO & Founder', 'Web Architecture', 'Sound Engineering', 'Music Label', 'Digital Hub'],
-    icon: '🌙',
     accent: '#3b82f6',
     featured: true,
     highlights: [
@@ -99,7 +97,6 @@ export const projectsData = [
     externalUrl: 'https://coderlegion.com/27523/building-zero-cost-multi-agent-orchestrators-local-assistants-journey-with-swarmforge',
     ctaText: 'Read Architecture Paper',
     tags: ['Python', 'AI Agents', 'Multi-Agent', 'Orchestration', 'LLM', 'Event Bus'],
-    icon: '🐝',
     accent: '#f59e0b',
     featured: true,
     highlights: [
@@ -142,7 +139,6 @@ export const projectsData = [
     externalUrl: 'https://github.com/kxrn-gupta/tauri-plugin-sync',
     ctaText: 'View on GitHub',
     tags: ['Rust', 'Tauri v2', 'SQLite', 'Local-First', 'CDC', 'TypeScript'],
-    icon: '🔄',
     accent: '#06b6d4',
     featured: true,
     highlights: [
@@ -158,7 +154,7 @@ export const projectsData = [
       database: 'SQLite (WAL Mode & CDC Triggers)',
       architecture: 'Local-First Asynchronous Actor Loop',
       license: 'MIT / Apache-2.0',
-      author: 'Karan Gupta (karan5028ji)'
+      author: 'Karan Gupta (kxrn-gupta)'
     },
     timeline: [
       {
@@ -187,8 +183,7 @@ export const projectsData = [
     externalUrl: 'https://www.noirwear.in',
     ctaText: 'Visit Pre-Launch',
     tags: ['Luxury Clothing Brand', 'NoirWear', 'Streetwear', 'Child Enterprise', 'Apparel Design'],
-    icon: '🧥',
-    accent: '#a855f7',
+    accent: '#f59e0b',
     featured: true,
     highlights: [
       'Official luxury clothing child enterprise under parent organization DuskyMoon Productions (noirwear.in).',
@@ -229,7 +224,6 @@ export const projectsData = [
     externalUrl: 'https://open.spotify.com/artist/57sDiEfeHnIZX2g7gvPBR2',
     ctaText: 'Stream on Spotify',
     tags: ['Alias: Kxrn', 'Music Production', 'Sound Engineering', 'Mixing & Mastering', 'Hip-Hop'],
-    icon: '🎵',
     accent: '#ec4899',
     image: '/sapne-cover.jpg',
     featured: false,

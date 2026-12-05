@@ -1,68 +1,80 @@
 /* ============================================
-   KXRN PORTFOLIO — DESIGN SYSTEM & GLOBAL CSS
+   KXRN PORTFOLIO — EDITORIAL DARK STUDIO SYSTEM
+   Direction: Name as a Monument (Imbue / Albert Sans)
    ============================================ */
 
-/* ---------- CSS Variables / Theme ---------- */
 :root {
-  /* Backgrounds */
-  --bg-primary: #08080d;
-  --bg-secondary: #0e0e16;
-  --bg-tertiary: #14141f;
-  --bg-card: rgba(14, 14, 24, 0.88);
-  --bg-card-hover: rgba(22, 22, 36, 0.95);
+  /* Tonal Surfaces (separated by tone steps, not 1px borders or shadows) */
+  --bg: #090a0f;
+  --surface: #12141d;
+  --surface-2: #191c28;
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--surface);
+  --bg-tertiary: var(--surface-2);
 
-  /* Text — Standardized Accessible Palette (Consolidated to <=5 tokens) */
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  /* Ink & Subject Accent (Warm DuskyMoon Amber — zero violet/indigo) */
+  --ink: #f4f4f0;
+  --ink-muted: #a1a1aa;
+  --text-primary: var(--ink);
+  --text-secondary: #d4d4d8;
+  --text-muted: var(--ink-muted);
 
-  /* Accents — Refined Cyber & Titanium */
+  --accent: #f59e0b;
+  --accent-ink: #090a0f;
   --accent-blue: #38bdf8;
-  --accent-purple: #818cf8;
-  --accent-pink: #f472b6;
-  --accent-gradient: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
-  --accent-glow-blue: rgba(56, 189, 248, 0.15);
-  --accent-glow-purple: rgba(129, 140, 248, 0.15);
+  --inv-bg: #f4f4f0;
+  --inv-ink: #090a0f;
 
-  /* Glass & Double-Bezel Surfaces */
-  --glass-bg: #0c0d16;
+  /* Compatibility surface aliases without blurred glass slop */
+  --glass-bg: var(--surface);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-border-hover: rgba(56, 189, 248, 0.35);
+  --glass-border-hover: rgba(245, 158, 11, 0.45);
 
-  /* Standardized Modular Type Scale (Strict <= 8 sizes) */
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --text-xs: 0.8125rem;  /* 13px */
-  --text-sm: 0.875rem;   /* 14px */
-  --text-base: 1rem;     /* 16px */
-  --text-md: 1.125rem;   /* 18px */
-  --text-lg: 1.25rem;    /* 20px */
-  --text-xl: 1.5rem;     /* 24px */
-  --text-2xl: 2rem;      /* 32px */
-  --text-3xl: 2.75rem;   /* 44px */
+  /* Disciplined 5-Step Modular Type Scale (Every step >= 13.5px) */
+  --font-display: 'Imbue', Georgia, serif;
+  --font-heading: 'Albert Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Albert Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Standardized Corner Radii System */
-  --radius-sm: 8px;      /* inputs, micro badges, buttons */
-  --radius-md: 14px;     /* cards, bento boxes */
-  --radius-lg: 20px;     /* modals, hero containers */
-  --radius-full: 9999px; /* pills, circular elements */
+  --step-small: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);      /* ~13.5px - 14.5px */
+  --step-body: clamp(1rem, 0.97rem + 0.16vw, 1.125rem);       /* 16px - 18px */
+  --step-lead: clamp(1.375rem, 1.15rem + 0.95vw, 2.05rem);    /* 22px - 33px */
+  --step-head: clamp(2rem, 1.55rem + 1.8vw, 3.1rem);          /* 32px - 50px */
+  --step-monument: clamp(5.5rem, 20.5vw, 17.5rem);            /* Monumental Name */
 
-  /* Layout Sizing */
-  --container-max: 1200px;
-  --section-padding: 120px 0;
-  --border-radius: var(--radius-md);
-  --border-radius-sm: var(--radius-sm);
-  --border-radius-lg: var(--radius-lg);
+  --text-xs: var(--step-small);
+  --text-sm: var(--step-small);
+  --text-base: var(--step-body);
+  --text-md: var(--step-lead);
+  --text-lg: var(--step-lead);
+  --text-xl: var(--step-head);
+  --text-2xl: var(--step-head);
+  --text-3xl: var(--step-head);
 
-  /* Transitions */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --transition-fast: 0.2s var(--ease-out-smooth);
-  --transition-medium: 0.4s var(--ease-out-expo);
-  --transition-slow: 0.8s var(--ease-out-expo);
+  /* Single Consistent Shape System (Crisp Architectural 2px radius; square media) */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-full: 2px;
+  --border-radius: 2px;
+  --border-radius-sm: 2px;
+  --border-radius-lg: 2px;
+
+  /* Tight Layout Grid & Generous Section Rhythm */
+  --container-max: 1360px;
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --section-padding: clamp(96px, 10vw, 150px) 0;
+
+  /* Calibrated Motion Tokens */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: var(--ease-out);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --t-press: 140ms;
+  --t-hover: 180ms;
+  --t-ui: 240ms;
+  --t-reveal: 720ms;
 }
 
-/* ---------- Reset & Base ---------- */
 *,
 *::before,
 *::after {
@@ -73,22 +85,24 @@
 
 html {
   font-size: 16px;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: var(--step-body);
+  line-height: 1.55;
   overflow-x: hidden;
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  transition: color var(--transition-fast);
+  transition: color var(--t-hover) ease, opacity var(--t-hover) ease;
 }
 
 img {
@@ -116,8 +130,8 @@ input, textarea {
 }
 
 ::selection {
-  background: rgba(0, 194, 255, 0.3);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 ::-webkit-scrollbar {
@@ -125,36 +139,32 @@ input, textarea {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--accent-purple);
-  border-radius: 3px;
+  background: var(--surface-2);
 }
 
 /* ---------- Typography ---------- */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
-
-h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
-h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
-h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
 
 p {
   color: var(--text-secondary);
-  line-height: 1.75;
+  line-height: 1.6;
+  max-width: 62ch;
 }
 
-/* ---------- Layout ---------- */
 .container {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
   width: 100%;
 }
 
@@ -163,100 +173,76 @@ p {
   position: relative;
 }
 
-/* ---------- Section Title ---------- */
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  color: var(--accent-blue);
-  margin-bottom: 16px;
-}
-
-.section-label::before {
-  content: '';
-  display: block;
-  width: 24px;
-  height: 1px;
-  background: var(--accent-blue);
-}
-
 .section-title {
-  margin-bottom: 60px;
+  margin-bottom: clamp(36px, 5vw, 64px);
 }
 
-.section-title .gradient-text {
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.section-title h2 {
+  font-size: var(--step-head);
+  color: var(--ink);
+  font-weight: 600;
 }
 
-/* ---------- Buttons ---------- */
+/* Remove gradient text fill completely — solid ink everywhere */
+.gradient-text {
+  color: var(--ink);
+}
+
+/* ---------- Flat Architectural Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 32px;
-  border-radius: var(--radius-full);
-  font-size: var(--text-sm);
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  font-size: var(--step-small);
   font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
-  position: relative;
-  overflow: hidden;
+  letter-spacing: 0;
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn-primary {
-  background: #ffffff;
-  color: #08080d;
-  font-weight: 600;
-  border: 1px solid #ffffff;
+  background-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .btn-primary:hover {
-  background: #e2e8f0;
-  border-color: #e2e8f0;
-  color: #08080d;
-  transform: translateY(-2px);
+  background-color: #fbbf24;
+  color: var(--accent-ink);
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: var(--surface-2);
+  color: var(--ink);
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent-blue);
-  background: rgba(56, 189, 248, 0.08);
-  color: #ffffff;
-  transform: translateY(-2px);
+  background-color: #242838;
+  color: var(--ink);
 }
 
-/* ---------- Double-Bezel Card Architecture ---------- */
+.btn:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Clean Tonal Surface (replaces 1px outlined glass slop on subpages & containers) */
 .glass-card {
-  background: #0d0e17;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--border-radius);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+  background-color: var(--surface);
+  border-radius: var(--radius-md);
+  transition: background-color var(--t-hover) ease, transform var(--t-hover) var(--ease-out);
 }
 
 .glass-card:hover {
-  background: #121420;
-  border-color: var(--glass-border-hover);
+  background-color: var(--surface-2);
 }
 
-/* ---------- Solid Editorial Headline Sheen ---------- */
-.gradient-text {
-  color: #ffffff;
-}
-
-/* ---------- Screen Reader & SEO Bot Hidden Utility ---------- */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -269,39 +255,39 @@ p {
   border-width: 0;
 }
 
-/* ---------- Global Animations ---------- */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.8; }
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 768px) {
-  :root {
-    --section-padding: 80px 0;
+/* ---------- Staggered Reveal Engine (CSS, accessible when JS is off) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-rise] {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise var(--t-reveal) var(--ease-out) forwards;
+    animation-delay: calc(var(--i, 0) * 85ms + 90ms);
   }
+}
 
-  .container {
-    padding: 0 16px;
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
   }
+}
 
-  .btn {
-    padding: 12px 24px;
-    font-size: var(--text-xs);
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

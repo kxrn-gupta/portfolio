@@ -118,7 +118,6 @@ function generateHomepageHtml() {
         ${projectsData.map((project) => `
           <article style="padding:24px; border:1px solid rgba(255,255,255,0.1); border-radius:12px; background:rgba(15,15,25,0.8);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <span style="font-size:1.3rem;">${project.icon}</span>
               <span style="font-size:0.75rem; text-transform:uppercase; color:#38bdf8; background:rgba(56,189,248,0.1); padding:2px 8px; border-radius:8px;">${project.category}</span>
             </div>
             <h3 style="font-size:1.3rem; font-weight:700; color:#ffffff; margin:0 0 6px;">
@@ -218,8 +217,8 @@ function generateHomepageHtml() {
         Available for systems architecture consulting, open-source software collaboration, music production, and audio engineering inquiries.
       </p>
       <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:32px;">
-        <a href="mailto:contact@kxrn.is-a.dev" style="padding:10px 20px; background:#38bdf8; color:#0a0a0f; border-radius:8px; font-weight:600; text-decoration:none;">Email: contact@kxrn.is-a.dev</a>
-        <a href="/links" style="padding:10px 20px; border:1px solid rgba(255,255,255,0.2); color:#ffffff; border-radius:8px; font-weight:600; text-decoration:none;">Explore All Verified Links Hub &nearr;</a>
+        <a href="mailto:Karan5028ji@gmail.com" style="padding:10px 20px; background:#f59e0b; color:#090a0f; border-radius:2px; font-weight:600; text-decoration:none;">Email: Karan5028ji@gmail.com</a>
+        <a href="/links" style="padding:10px 20px; border:1px solid rgba(255,255,255,0.2); color:#ffffff; border-radius:2px; font-weight:600; text-decoration:none;">Explore All Verified Links Hub &nearr;</a>
       </div>
     </section>
 
@@ -393,7 +392,6 @@ function generateAllProjectsHtml() {
         ${projectsData.map((project) => `
           <article style="padding:28px; border:1px solid rgba(255,255,255,0.1); border-radius:14px; background:rgba(15,15,25,0.8);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <span style="font-size:1.5rem;">${project.icon}</span>
               <span style="font-size:0.75rem; text-transform:uppercase; color:#38bdf8; background:rgba(56,189,248,0.1); padding:2px 8px; border-radius:8px;">${project.category}</span>
             </div>
             <h2 style="font-size:1.4rem; font-weight:700; margin:0 0 6px; color:#ffffff;">
@@ -477,7 +475,6 @@ function generateMusicHtml() {
             <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;">
               ${release.streamingLinks.map((s) => `
                 <a href="${s.url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border:1px solid rgba(255,255,255,0.12); border-radius:8px; color:#ffffff; text-decoration:none; font-size:0.85rem; background:rgba(255,255,255,0.04);">
-                  <span>${s.icon}</span>
                   <span>${s.ctaText}</span>
                   &nearr;
                 </a>
