@@ -17,20 +17,20 @@
 ---
 
 ## 2. Enterprise & Brand Architecture
-Kxrn operates two distinct, coordinated enterprises:
+Gupta Ventures is the parent company founded by Karan Gupta (Chitresh), operating two distinct divisions:
 
-### A. DuskyMoon Productions (Parent Entity)
+### A. DuskyMoon Productions (Creative, Music & Publishing Division)
 - **Role**: Founder, CEO & Principal Producer
-- **Website**: https://duskymoon.vercel.app
-- **Nature of Business**: Independent music production hub, sound engineering facility, and digital media production company.
-- **Core Operations**: Music composition, beat production, vocal processing, multi-band spectral mixing, stereo mastering, and DSP sound design.
-- **Flagship Release**: "Sapne" (feat. Ankit), released in 24-Bit / 48kHz audio.
+- **Website**: https://duskymoon.vercel.app (Publishing: https://duskymoon.vercel.app/publishing)
+- **Nature of Business**: Independent music production hub, official book publishing imprint, and editorial house under Gupta Ventures.
+- **Core Operations**: Music composition, beat production, vocal processing, stereo mastering, commercial book publishing, and editorial essays.
+- **Flagship Releases**: "Roothi Radhe" (feat. Ankit) and "Sapne" (feat. Ankit); book "Kuch Khas Baatein: Ek Safar Ehsaas Ka".
 
-### B. Noir Studio / NoirWear (Child Enterprise)
+### B. NOIRWEAR (D2C Luxury Streetwear Division)
 - **Role**: Founder & Creative Director
 - **Website**: https://www.noirwear.in (Pre-launch active)
-- **Nature of Business**: Luxury clothing and contemporary streetwear brand operating as a child enterprise under the parent umbrella of DuskyMoon Productions.
-- **Brand Identity**: High-end minimalist dark aesthetics, bespoke heavyweight fabrics, limited capsule streetwear drops, and modern digital retail presentation.
+- **Nature of Business**: Luxury clothing and contemporary streetwear brand operating under parent company Gupta Ventures.
+- **Brand Identity**: High-end minimalist dark aesthetics, bespoke heavyweight 240-430 GSM fabrics, limited capsule streetwear drops, and modern digital retail presentation.
 
 ---
 
@@ -169,8 +169,8 @@ A: Kxrn Gupta holds verified credentials from Microsoft in 'Build an agent in Mi
 ### Q: Is Kxrn Gupta documented on EverybodyWiki?
 A: Yes, an official biographical article is documented on EverybodyWiki at https://en.everybodywiki.com/Kxrn_Gupta.
 
-### Q: What is DuskyMoon Productions vs Noir Studio?
-A: DuskyMoon Productions (https://duskymoon.vercel.app) is the parent music and digital media production hub. Noir Studio / NoirWear (https://www.noirwear.in) is an upcoming luxury clothing and contemporary streetwear brand operating as a child enterprise under DuskyMoon Productions.
+### Q: What is the relationship between Gupta Ventures, DuskyMoon Productions, and NOIRWEAR?
+A: Gupta Ventures is the parent company founded by Karan Gupta (Chitresh) in New Delhi, India. DuskyMoon Productions (https://duskymoon.vercel.app) is its creative, music, and book publishing division (https://duskymoon.vercel.app/publishing), while NOIRWEAR (https://www.noirwear.in) is its D2C luxury streetwear brand.
 
 ### Q: What is Win-Optimizer-Pro?
 A: Win-Optimizer-Pro is a high-performance Windows optimization utility written in C++17 by Karan Gupta, officially published in the Microsoft Windows Package Manager registry under the command `winget install win-optimizer-pro`.

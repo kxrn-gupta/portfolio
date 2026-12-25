@@ -115,19 +115,25 @@ const linkGroups = [
     items: [
       {
         title: 'DuskyMoon Productions Hub',
-        desc: 'Official Creative Studio Portal',
+        desc: 'Music Label, Books & Editorial · Gupta Ventures',
         url: 'https://duskymoon.vercel.app',
         icon: '🌙',
       },
       {
-        title: 'Noir Studio (NoirWear)',
-        desc: 'Child Enterprise · Visit Pre-Launch ↗',
+        title: 'DuskyMoon Book Publishing',
+        desc: 'Kuch Khas Baatein & ISBN Imprint',
+        url: 'https://duskymoon.vercel.app/publishing',
+        icon: '📚',
+      },
+      {
+        title: 'NOIRWEAR (Noir Studio)',
+        desc: 'Gupta Ventures Streetwear · Pre-Launch ↗',
         url: 'https://www.noirwear.in',
         icon: '✨',
       },
       {
         title: 'Gupta Ventures (Crunchbase)',
-        desc: 'Parent Business Entity Profile',
+        desc: 'Parent Company · Udyam & GST Registered',
         url: 'https://www.crunchbase.com/organization/gupta-ventures',
         icon: '💼',
       },

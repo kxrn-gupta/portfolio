@@ -52,25 +52,26 @@ export const projectsData = [
     statusBadge: 'Active Creative Hub & Label',
     description: 'Established a creative digital solutions hub managing end-to-end project lifecycles, cinematic web aesthetics, and color grading.',
     longDescription: 'Established a creative digital solutions hub. Managed end-to-end project lifecycles, focusing on cinematic web aesthetics, modern color grading, premium UI design, and delivering top-tier digital assets to clients.',
-    overview: 'DuskyMoon Productions is an independent creative studio and digital hub founded by Kxrn (Chitresh Gupta / Karan Gupta) based in New Delhi, India. It operates at the convergence of sound engineering, music catalogue distribution, and cinematic digital web development, serving as the official parent vehicle for Kxrn\'s creative releases and digital services.',
+    overview: 'DuskyMoon Productions is the independent creative, music, and book publishing division of Gupta Ventures founded by Kxrn (Chitresh Gupta / Karan Gupta) based in New Delhi, India. It operates across sound engineering, music catalogue distribution, commercial book publishing, and editorial essays.',
     externalUrl: 'https://duskymoon.vercel.app',
     ctaText: 'Visit DuskyMoon Hub',
-    tags: ['CEO & Founder', 'Web Architecture', 'Sound Engineering', 'Music Label', 'Digital Hub'],
+    tags: ['CEO & Founder', 'Music Label', 'Book Publishing', 'Editorial', 'Digital Hub'],
     icon: '🌙',
     accent: '#3b82f6',
     featured: true,
     highlights: [
-      'Official independent production house managing the music release catalog for artist alias Kxrn across Spotify, Apple Music, and Shazam.',
-      'Engineers modern dark-aesthetic digital web experiences with high-end typography and interactive physics.',
-      'Documented as an entity in Wikidata (Q141046426) and Crunchbase business directory.',
+      'Official independent production house managing the music release catalog for artist alias Kxrn across Spotify, Apple Music, JioSaavn, and Shazam.',
+      'Official book publishing imprint & editorial house under parent company Gupta Ventures (duskymoon.vercel.app/publishing).',
+      'Documented as an entity in Wikidata (Q141645806) and Discogs (l4714698).',
       'Full in-house audio mastering, spectral balance, and DSP mixing pipeline.'
     ],
     specs: {
       organization: 'DuskyMoon Productions',
+      parentCompany: 'Gupta Ventures',
       founder: 'Kxrn (Karan Gupta / Chitresh Gupta)',
-      childEnterprise: 'Noir Studio (noirwear.in)',
+      siblingDivision: 'NOIRWEAR (noirwear.in)',
       location: 'New Delhi, India',
-      status: 'Active Independent Enterprise',
+      status: 'Active Creative & Publishing Division',
       website: 'duskymoon.vercel.app'
     },
     timeline: [
@@ -175,31 +176,31 @@ export const projectsData = [
   },
   {
     id: 'noir-studio',
-    title: 'Noir Studio',
-    subtitle: 'Luxury Clothing Brand · Child Enterprise',
+    title: 'NOIRWEAR (Noir Studio)',
+    subtitle: 'Luxury Streetwear · Gupta Ventures Apparel Division',
     category: 'Enterprise & Media',
     role: 'Founder & Creative Director (Kxrn Gupta)',
     statusBadge: 'Pre-Launch Live · noirwear.in',
-    description: 'An upcoming luxury clothing and contemporary streetwear brand (NoirWear) operating as a child enterprise under DuskyMoon Productions.',
-    longDescription: 'Noir Studio (NoirWear) is an upcoming luxury clothing and modern apparel brand operating as a child enterprise of DuskyMoon Productions. Focused on crafting high-end luxury streetwear, minimalist dark-palette silhouettes, and bespoke capsule drops.',
-    overview: 'Noir Studio (live in pre-launch at noirwear.in) is a luxury clothing and apparel enterprise founded by Kxrn Gupta under the parent umbrella of DuskyMoon Productions. Built around refined dark-luxury aesthetics, heavyweight fabrics, and limited-edition streetwear drops.',
+    description: 'Luxury clothing and contemporary streetwear brand (NOIRWEAR) operating as the D2C apparel division under parent company Gupta Ventures.',
+    longDescription: 'NOIRWEAR (Noir Studio) is a luxury clothing and modern streetwear brand operating under parent company Gupta Ventures. Focused on crafting high-end heavyweight streetwear, minimalist dark-palette silhouettes, and bespoke capsule drops.',
+    overview: 'NOIRWEAR (live in pre-launch at noirwear.in) is a luxury clothing and apparel brand founded by Karan Gupta under parent company Gupta Ventures. Built around refined dark-luxury aesthetics, heavyweight 240–430 GSM fabrics, and limited-edition streetwear drops.',
     preLaunchUrl: 'https://www.noirwear.in',
     externalUrl: 'https://www.noirwear.in',
     ctaText: 'Visit Pre-Launch',
-    tags: ['Luxury Clothing Brand', 'NoirWear', 'Streetwear', 'Child Enterprise', 'Apparel Design'],
+    tags: ['Luxury Clothing Brand', 'NOIRWEAR', 'Streetwear', 'Gupta Ventures', 'Apparel Design'],
     icon: '🧥',
     accent: '#a855f7',
     featured: true,
     highlights: [
-      'Official luxury clothing child enterprise under parent organization DuskyMoon Productions (noirwear.in).',
+      'Official luxury streetwear division under parent organization Gupta Ventures (noirwear.in).',
       'Signature dark-luxury streetwear silhouettes, heavyweight textiles, and limited-edition capsule drops.',
       'Minimalist monochrome & obsidian brand identity engineered for modern luxury fashion.',
       'Direct-to-consumer pre-launch experience live at noirwear.in.'
     ],
     specs: {
-      enterprise: 'Noir Studio (NoirWear)',
+      enterprise: 'NOIRWEAR (Noir Studio)',
       industry: 'Luxury Clothing & Streetwear',
-      parentEntity: 'DuskyMoon Productions (Production Hub)',
+      parentEntity: 'Gupta Ventures',
       founder: 'Kxrn Gupta (Karan Gupta)',
       website: 'https://www.noirwear.in'
     },
@@ -207,12 +208,12 @@ export const projectsData = [
       {
         version: 'Brand Atelier',
         date: '2026',
-        milestone: 'Capsule silhouettes, textile sourcing, and NoirWear luxury clothing identity established.'
+        milestone: 'Capsule silhouettes, textile sourcing, and NOIRWEAR luxury clothing identity established.'
       },
       {
         version: 'Pre-Launch',
         date: '2026',
-        milestone: 'Official pre-launch portal deployed at noirwear.in as a child enterprise of DuskyMoon Productions.'
+        milestone: 'Official pre-launch portal deployed at noirwear.in under Gupta Ventures.'
       }
     ]
   },

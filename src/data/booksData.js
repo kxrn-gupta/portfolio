@@ -34,6 +34,7 @@ export const booksData = [
       'New Delhi ki metro aur sadkon se lekar Banaras ke shaant ghaton tak, har kavita ek aisi sachi kahani hai jo dil ke un adhoore modon ko chhooti hai jahan lafz khatam ho gaye the aur ehsaas shuru hua tha. Ye kitaab un sabhi dilon ke naam hai jinhone kabhi be-panah mohabbat ki ho, khamoshi ka zeher piya ho, ya akelepan me apni pehchan aur aasmaan dhoondha ho. Har nazm ek marham hai—jo dabe hue dard ko sehla sake aur tanhaiyon me ek naya chirag jala sake.'
     ],
     officialLinks: {
+      duskymoonPublishing: 'https://duskymoon.vercel.app/publishing',
       amazonIndia: 'https://www.amazon.in/dp/B0HTKFJF8W',
       amazonShort: 'https://amzn.in/d/0fKrxr0a',
       wikidataWork: 'https://www.wikidata.org/wiki/Q142387925',
