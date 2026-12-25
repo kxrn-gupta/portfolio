@@ -121,7 +121,22 @@
 .book-showcase-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
+}
+
+.book-showcase-actions .btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-secondary);
+  padding: 12px 22px;
+  font-weight: 500;
+}
+
+.book-showcase-actions .btn-secondary:hover {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
 }
 
 @media (max-width: 860px) {

@@ -62,7 +62,7 @@ const BookShowcase = () => {
                 <BookOpenIcon size={14} />
                 <span>{book.format} · {book.pages} Pages</span>
               </span>
-              <span className="book-pill-subtle">Hindi ({book.inLanguage})</span>
+              <span className="book-pill-subtle">{book.language}</span>
               <span className="book-pill-subtle">{book.publicationDateFormatted}</span>
             </div>
 
@@ -116,7 +116,7 @@ const BookShowcase = () => {
                 rel="noopener noreferrer"
                 className="btn btn-secondary"
               >
-                <span>Amazon India ({book.priceInr})</span>
+                <span>Buy on Amazon India (₹249)</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="7" y1="17" x2="17" y2="7" />
                   <polyline points="7 7 17 7 17 17" />

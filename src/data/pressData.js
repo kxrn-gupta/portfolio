@@ -27,7 +27,7 @@ export const pressData = [
     icon: '⚡',
     accent: '#06b6d4',
     tags: ['Staff Pick', 'SwarmForge', 'O.D.I.N.', 'Local Agents'],
-    ctaText: 'Read Staff Pick',
+    ctaText: 'Read Paper',
   },
   {
     id: 'medium-zero-cost-ai',
@@ -47,7 +47,7 @@ export const pressData = [
   {
     id: 'issuewire-prodigy',
     source: 'IssueWire',
-    title: '19-Year-Old Prodigy Bridges Gap Between Music & Code',
+    title: 'Bridging the Gap Between Music Production and Code',
     subtitle: 'National Media Syndication',
     badge: 'Official Press Release',
     category: 'Media & Discography',

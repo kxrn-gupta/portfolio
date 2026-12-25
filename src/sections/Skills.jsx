@@ -145,10 +145,9 @@ const Skills = () => {
           <div className="marquee-label">Production Tooling, Audio Engines &amp; Workflows</div>
           <div className="marquee-container">
             <div className="marquee-track">
-              {[...secondarySkills, ...secondarySkills].map((skill, i) => (
-                <span key={i} className="marquee-item">
+              {secondarySkills.map((skill) => (
+                <span key={skill} className="marquee-item">
                   {skill}
-                  <span className="marquee-dot">◆</span>
                 </span>
               ))}
             </div>

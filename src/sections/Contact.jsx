@@ -300,7 +300,7 @@ const Contact = () => {
                 type="text"
                 name="name"
                 id="contact-name"
-                placeholder="Your name"
+                placeholder="e.g., Alex Chen"
                 value={formData.name}
                 onChange={handleChange}
                 aria-invalid={!!errors.name}

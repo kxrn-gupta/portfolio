@@ -35,7 +35,7 @@ const About = () => {
             variants={fadeInUp}
           >
             <p className="about-lead">
-              <strong>Kxrn Gupta (Karan Gupta; born Chitresh Gupta)</strong> is an Indian independent music producer, systems software developer, and founder of <strong>Gupta Ventures</strong> (operating <strong>DuskyMoon Productions</strong> &amp; <strong>NOIRWEAR</strong>) based in <strong>New Delhi, India</strong>.
+              I am an Indian music producer, systems software developer, and founder of <strong>Gupta Ventures</strong> (operating <strong>DuskyMoon Productions</strong> and <strong>NOIRWEAR</strong>), based in <strong>New Delhi, India</strong>.
             </p>
             <p>
               My passion lies in building logical, efficient software solutions while producing rhythm and melody that resonates with listeners. I thrive at the intersection of technology and creativity — writing code by day and crafting beats by night.
@@ -45,16 +45,18 @@ const About = () => {
             </p>
             <div className="about-stats">
               <div className="stat-item">
-                <span className="stat-number">React</span>
-                <span className="stat-label">Specialization</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-number">SaaS</span>
-                <span className="stat-label">Design Aesthetics</span>
-              </div>
-              <div className="stat-item">
                 <span className="stat-number">2</span>
                 <span className="stat-label">Creative Domains</span>
+              </div>
+              <div className="about-skill-chips">
+                <span className="about-skill-chip">
+                  <span className="chip-kicker">Specialization</span>
+                  <span className="chip-value">React</span>
+                </span>
+                <span className="about-skill-chip">
+                  <span className="chip-kicker">Product Focus</span>
+                  <span className="chip-value">SaaS</span>
+                </span>
               </div>
             </div>
           </motion.div>
@@ -107,7 +109,6 @@ const About = () => {
               <div className="credential-details">
                 <div className="credential-title-row">
                   <span className="credential-inst">Harvard University</span>
-                  <span className="credential-bullet">·</span>
                   <span className="credential-verified-pill">
                     <span className="status-dot" />
                     Verified
@@ -126,7 +127,7 @@ const About = () => {
               rel="noopener noreferrer"
               className="credential-verify-btn"
             >
-              <span>Verify</span>
+              <span>View credential</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7" />
                 <polyline points="7 7 17 7 17 17" />
@@ -147,7 +148,6 @@ const About = () => {
               <div className="credential-details">
                 <div className="credential-title-row">
                   <span className="credential-inst">Harvard University</span>
-                  <span className="credential-bullet">·</span>
                   <span className="credential-verified-pill">
                     <span className="status-dot" />
                     Verified
@@ -166,7 +166,7 @@ const About = () => {
               rel="noopener noreferrer"
               className="credential-verify-btn"
             >
-              <span>Verify</span>
+              <span>View credential</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7" />
                 <polyline points="7 7 17 7 17 17" />
@@ -187,7 +187,6 @@ const About = () => {
               <div className="credential-details">
                 <div className="credential-title-row">
                   <span className="credential-inst">Microsoft</span>
-                  <span className="credential-bullet">·</span>
                   <span className="credential-verified-pill">
                     <span className="status-dot" />
                     Verified
@@ -195,7 +194,7 @@ const About = () => {
                 </div>
                 <h3 className="credential-title">Build an agent in Microsoft Copilot Studio</h3>
                 <p className="credential-subtext">
-                  Signed by Satya Nadella · Autonomous Agents, Enterprise RAG &amp; Power Automate · ID: E33784E386894D86
+                  Autonomous Agents, Enterprise RAG, and Power Automate · Credential ID: E33784E386894D86
                 </p>
               </div>
             </div>
@@ -206,7 +205,7 @@ const About = () => {
               rel="noopener noreferrer"
               className="credential-verify-btn"
             >
-              <span>Verify</span>
+              <span>View credential</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7" />
                 <polyline points="7 7 17 7 17 17" />
@@ -227,7 +226,6 @@ const About = () => {
               <div className="credential-details">
                 <div className="credential-title-row">
                   <span className="credential-inst">Tauri Core &amp; Microsoft</span>
-                  <span className="credential-bullet">·</span>
                   <span className="credential-verified-pill">
                     <span className="status-dot" />
                     Verified Contributor
@@ -235,7 +233,7 @@ const About = () => {
                 </div>
                 <h3 className="credential-title">Rank #6 Worldwide Contributor · Tauri Plugins Workspace</h3>
                 <p className="credential-subtext">
-                  Officially merged into Microsoft PowerToys (microsoft/PowerToys:main) &amp; 4 merged contributions in tauri-apps/plugins-workspace.
+                  Merged contributions into Microsoft PowerToys core and the Tauri plugins workspace.
                 </p>
               </div>
             </div>
@@ -245,7 +243,7 @@ const About = () => {
               rel="noopener noreferrer"
               className="credential-verify-btn"
             >
-              <span>Verify</span>
+              <span>View credential</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7" />
                 <polyline points="7 7 17 7 17 17" />

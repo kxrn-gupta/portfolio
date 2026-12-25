@@ -24,7 +24,7 @@ const Hero = () => {
           </h1>
 
           <p className="hero-subtitle">
-            Engineering zero-cost multi-agent AI orchestrators, high-performance Windows utilities, and independent sonic landscapes. Founder of <strong>DuskyMoon Productions</strong>.
+            Building autonomous AI agents, high-performance Windows tools, and independent music. Founder of <strong>DuskyMoon Productions</strong>.
           </p>
 
           <motion.div
@@ -38,7 +38,7 @@ const Hero = () => {
               className="btn btn-primary"
               onClick={(e) => { e.preventDefault(); navigate('/projects'); }}
             >
-              <span>Explore Architecture</span>
+              <span>Explore Projects</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />

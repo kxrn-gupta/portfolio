@@ -35,7 +35,7 @@ function generateHomepageHtml() {
 
       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:48px;">
         <a href="/projects" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#38bdf8; color:#0a0a0f; border-radius:12px; font-size:0.95rem; font-weight:700; text-decoration:none;">
-          Explore Architectures &rarr;
+          Explore Projects &rarr;
         </a>
         <a href="/music" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#ffffff; border-radius:12px; font-size:0.95rem; font-weight:600; text-decoration:none;">
           Music Discography &rarr;
@@ -127,7 +127,7 @@ function generateHomepageHtml() {
             <p style="font-size:0.85rem; color:#38bdf8; margin:0 0 10px;">${project.subtitle}</p>
             <p style="font-size:0.9rem; color:#94a3b8; line-height:1.6; margin-bottom:16px;">${project.description}</p>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <a href="/projects/${project.id}" style="color:#38bdf8; font-size:0.85rem; font-weight:600; text-decoration:none;">Architecture &amp; Specs &rarr;</a>
+              <a href="/projects/${project.id}" style="color:#38bdf8; font-size:0.85rem; font-weight:600; text-decoration:none;">${project.cardCtaLabel || 'Architecture &amp; Specs'} &rarr;</a>
               ${project.externalUrl ? `<a href="${project.externalUrl}" target="_blank" rel="noopener noreferrer" style="color:#64748b; font-size:0.8rem; text-decoration:none;">${project.ctaText || 'Inspect'} &nearr;</a>` : ''}
             </div>
           </article>
@@ -151,7 +151,7 @@ function generateHomepageHtml() {
           </a>
         </div>
         <div>
-          <span style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); color:#fbbf24; padding:3px 10px; border-radius:12px; font-size:0.8rem; font-weight:600;">${featuredBook.format} &bull; ${featuredBook.pages} Pages &bull; ${featuredBook.language} (${featuredBook.inLanguage})</span>
+          <span style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); color:#fbbf24; padding:3px 10px; border-radius:12px; font-size:0.8rem; font-weight:600;">${featuredBook.format} &bull; ${featuredBook.pages} Pages &bull; ${featuredBook.language}</span>
           <h3 style="font-size:1.7rem; color:#ffffff; margin:12px 0 6px;">
             <a href="/books/kuch-khas-baatein" style="color:#ffffff; text-decoration:none;">${featuredBook.title}</a>
           </h3>
@@ -406,7 +406,7 @@ function generateAllProjectsHtml() {
               ${project.tags.map((t) => `<span style="display:inline-block; margin:2px; padding:2px 8px; font-size:0.75rem; border:1px solid rgba(255,255,255,0.08); border-radius:12px; color:#64748b;">${t}</span>`).join('')}
             </div>
             <div style="display:flex; gap:12px; align-items:center;">
-              <a href="/projects/${project.id}" style="color:#38bdf8; font-size:0.9rem; font-weight:600; text-decoration:none;">View Architecture &amp; Specs &rarr;</a>
+              <a href="/projects/${project.id}" style="color:#38bdf8; font-size:0.9rem; font-weight:600; text-decoration:none;">${project.cardCtaLabel || 'View Architecture &amp; Specs'} &rarr;</a>
               ${project.externalUrl ? `<a href="${project.externalUrl}" target="_blank" rel="noopener noreferrer" style="color:#94a3b8; font-size:0.85rem; margin-left:auto;">${project.ctaText || 'External Link'} &nearr;</a>` : ''}
             </div>
           </article>
@@ -754,7 +754,7 @@ const pages = [
   {
     route: 'projects/tauri-plugin-sync',
     title: 'tauri-plugin-sync | Enterprise SQLite Sync Engine for Tauri v2 | Kxrn',
-    description: 'A high-performance, local-first SQLite synchronization engine for Tauri v2 desktop apps with Change Data Capture (CDC) and Rust Builder API.',
+    description: 'Built for desktop applications requiring seamless offline-first state synchronization, featuring Change Data Capture (CDC) and a Rust Builder API.',
     canonical: 'https://kxrn.is-a.dev/projects/tauri-plugin-sync',
     image: 'https://kxrn.is-a.dev/kxrn-karan-gupta-music-producer.jpeg',
     getContent: () => generateProjectDetailHtml(projectsData.find((p) => p.id === 'tauri-plugin-sync'))
