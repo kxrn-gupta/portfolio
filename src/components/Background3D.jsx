@@ -223,22 +223,43 @@ const BackgroundScene = ({ scrollProgressRef, isMobile }) => {
   );
 };
 
+const getIsMobile = () =>
+  typeof window !== 'undefined' &&
+  (window.innerWidth < 768 || window.matchMedia('(hover: none)').matches);
+
 /* ---- Full-Screen Background Component ---- */
 const Background3D = () => {
   const wrapperRef = useRef(null);
   const scrollProgressRef = useRef(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(getIsMobile);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    // Defer WebGL initialization slightly so Hero text paints first (improves FCP/LCP)
+    let idleId;
+    let timerId;
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(() => setReady(true), { timeout: 250 });
+    } else {
+      timerId = window.setTimeout(() => setReady(true), 120);
+    }
+    return () => {
+      if (idleId && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId) window.clearTimeout(timerId);
+    };
+  }, []);
 
   useEffect(() => {
     const checkMobile = () => {
-      const mobile = window.innerWidth < 768 || window.matchMedia('(hover: none)').matches;
+      const mobile = getIsMobile();
       setIsMobile((prev) => (prev !== mobile ? mobile : prev));
     };
 
     checkMobile();
     window.addEventListener('resize', checkMobile, { passive: true });
 
-    let lastBlur = -1;
     let lastOpacity = -1;
     let rafId = null;
 
@@ -250,16 +271,12 @@ const Background3D = () => {
       const progress = Math.min(1, Math.max(0, window.scrollY / totalScroll));
       scrollProgressRef.current = progress;
 
-      const nextBlur = progress > 0.1 ? Math.min(24, Math.round((progress - 0.1) * 50)) : 0;
-      const nextOpacity = Math.min(1, Math.max(0, Number((1 - (progress - 0.7) * 3).toFixed(3))));
+      // Fade opacity cleanly without expensive full-screen CSS filter: blur() on WebGL canvas
+      const nextOpacity = Math.min(1, Math.max(0.15, Number((1 - progress * 0.85).toFixed(3))));
 
       const wrapper = wrapperRef.current;
       if (!wrapper) return;
 
-      if (nextBlur !== lastBlur) {
-        lastBlur = nextBlur;
-        wrapper.style.filter = nextBlur > 0 ? `blur(${nextBlur}px)` : 'none';
-      }
       if (nextOpacity !== lastOpacity) {
         lastOpacity = nextOpacity;
         wrapper.style.opacity = String(nextOpacity);
@@ -284,16 +301,18 @@ const Background3D = () => {
 
   return (
     <div ref={wrapperRef} className="bg-3d-wrapper">
-      <Canvas
-        camera={{ position: [0, 0, 4.2], fov: 50 }}
-        gl={{ antialias: true, alpha: true }}
-        dpr={isMobile ? [1, 1] : [1, 1.5]}
-      >
-        <BackgroundScene
-          scrollProgressRef={scrollProgressRef}
-          isMobile={isMobile}
-        />
-      </Canvas>
+      {ready && (
+        <Canvas
+          camera={{ position: [0, 0, 4.2], fov: 50 }}
+          gl={{ antialias: !isMobile, alpha: true, powerPreference: 'high-performance' }}
+          dpr={isMobile ? [1, 1] : [1, 1.5]}
+        >
+          <BackgroundScene
+            scrollProgressRef={scrollProgressRef}
+            isMobile={isMobile}
+          />
+        </Canvas>
+      )}
     </div>
   );
 };

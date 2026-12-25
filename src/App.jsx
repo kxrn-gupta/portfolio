@@ -64,7 +64,8 @@ const App = () => {
 
     const hashTarget = window.location.hash;
     const timerId = window.setTimeout(() => {
-      const el = document.querySelector(hashTarget);
+      const id = hashTarget.startsWith('#') ? hashTarget.slice(1) : hashTarget;
+      const el = id ? document.getElementById(id) : null;
       if (el) {
         if (window.lenis) {
           window.lenis.scrollTo(el, { offset: -60, duration: 1.2 });
@@ -80,8 +81,9 @@ const App = () => {
   const normalizedPath = currentPath.toLowerCase();
 
   const isLinksPage =
-    normalizedPath.includes('/links') ||
-    currentHash.toLowerCase().includes('#links');
+    normalizedPath === '/links' ||
+    normalizedPath === '/links/' ||
+    currentHash.toLowerCase() === '#links';
 
   const isMusicPage =
     normalizedPath.startsWith('/music') ||
@@ -130,11 +132,28 @@ const App = () => {
     };
   }, [isStandalonePage]);
 
+const RouteFallback = () => (
+  <div
+    style={{
+      minHeight: '70vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: '#94a3b8',
+      fontSize: '0.85rem',
+      letterSpacing: '0.2em',
+      textTransform: 'uppercase',
+    }}
+  >
+    Loading...
+  </div>
+);
+
   if (isLinksPage) {
     return (
       <>
         <CustomCursor />
-        <Suspense fallback={null}>
+        <Suspense fallback={<RouteFallback />}>
           <Links />
         </Suspense>
       </>
@@ -147,28 +166,28 @@ const App = () => {
       <Navbar />
       {projectDetailId ? (
         <>
-          <Suspense fallback={null}>
+          <Suspense fallback={<RouteFallback />}>
             <ProjectDetailPage projectId={projectDetailId} />
           </Suspense>
           <Footer />
         </>
       ) : isBookPage ? (
         <>
-          <Suspense fallback={null}>
+          <Suspense fallback={<RouteFallback />}>
             <BookDetailPage />
           </Suspense>
           <Footer />
         </>
       ) : isProjectsAllPage ? (
         <>
-          <Suspense fallback={null}>
+          <Suspense fallback={<RouteFallback />}>
             <ProjectsPage />
           </Suspense>
           <Footer />
         </>
       ) : isMusicPage ? (
         <>
-          <Suspense fallback={null}>
+          <Suspense fallback={<RouteFallback />}>
             <MusicPage />
           </Suspense>
           <Footer />
