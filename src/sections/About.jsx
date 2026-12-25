@@ -35,7 +35,7 @@ const About = () => {
             variants={fadeInUp}
           >
             <p className="about-lead">
-              <strong>Kxrn Gupta (Karan Gupta; born Chitresh Gupta)</strong> is an Indian independent music producer, software developer, and founder of <strong>DuskyMoon Productions</strong> based in <strong>New Delhi, India</strong>.
+              <strong>Kxrn Gupta (Karan Gupta; born Chitresh Gupta)</strong> is an Indian independent music producer, systems software developer, and founder of <strong>Gupta Ventures</strong> (operating <strong>DuskyMoon Productions</strong> &amp; <strong>NOIRWEAR</strong>) based in <strong>New Delhi, India</strong>.
             </p>
             <p>
               My passion lies in building logical, efficient software solutions while producing rhythm and melody that resonates with listeners. I thrive at the intersection of technology and creativity — writing code by day and crafting beats by night.
@@ -81,12 +81,12 @@ const About = () => {
               <div className="persona-role">
                 <span className="role-icon"><RocketLaunchIcon size={20} /></span>
                 <div>
-                  <strong>CEO &amp; Founder</strong>
-                  <span>DuskyMoon Productions</span>
+                  <strong>Founder &amp; CEO</strong>
+                  <span>Gupta Ventures &middot; DuskyMoon &amp; NOIRWEAR</span>
                 </div>
               </div>
               <p className="persona-label-text">
-                An independent production house and digital hub dedicated to nurturing innovative sounds and delivering high-end digital experiences.
+                Leading Gupta Ventures across independent music &amp; ISBN book publishing (DuskyMoon Productions) and luxury D2C streetwear (NOIRWEAR).
               </p>
             </div>
           </motion.div>
