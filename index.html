@@ -458,6 +458,20 @@
     <noscript>
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     </noscript>
+    <script>
+      document.documentElement.classList.add('js-loading');
+      setTimeout(function () {
+        document.documentElement.classList.remove('js-loading');
+      }, 3000);
+    </script>
+    <style>
+      html.js-loading body {
+        background-color: #020208;
+      }
+      html.js-loading #root {
+        opacity: 0;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
