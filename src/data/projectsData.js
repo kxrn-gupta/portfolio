@@ -218,6 +218,45 @@ export const projectsData = [
     ]
   },
   {
+    id: 'roothi-radhe',
+    title: 'Roothi Radhe',
+    subtitle: 'Devotional Lo-Fi Single · Kxrn ft. Ankit',
+    category: 'Music & Sound',
+    role: 'Composer, Co-Producer & Mixing Engineer (Kxrn)',
+    statusBadge: 'Latest Release · DMP-002',
+    description: 'A soulful Devotional Lo-Fi track featuring Ankit, blending calming lo-fi beats, choir harmonies, and emotional vocals.',
+    longDescription: 'Roothi Radhe (Catalog: DMP-002, UPC: 643709499920) is a Devotional Lo-Fi release under DuskyMoon Productions. Composed by Chitresh Gupta, written and sung by Ankit, and produced with Aman Yadav.',
+    overview: 'Roothi Radhe captures the serene twilight at the banks of the Yamuna through calming lo-fi textures, grand choir harmonies, and expressive Hindi vocals — verified across MusicBrainz (020c9815-dc1d-40c4-8efa-7918a233fdf6) and Wikidata (Q141696296).',
+    externalUrl: 'https://www.jiosaavn.com/song/roothi-radhe/Fz9dQw1kAQo',
+    ctaText: 'Stream on JioSaavn',
+    tags: ['Devotional Lo-Fi', 'Kxrn', 'Ankit', 'DuskyMoon Productions', 'DMP-002'],
+    icon: '🪷',
+    accent: '#f59e0b',
+    image: '/roothi-radhe-cover.jpg',
+    featured: false,
+    highlights: [
+      'Composed by Chitresh Gupta with vocals & lyrics by Ankit, co-produced with Aman Yadav.',
+      'Verified on MusicBrainz (020c9815-dc1d-40c4-8efa-7918a233fdf6) and Wikidata (Q141696296).',
+      'Catalog DMP-002 (UPC: 643709499920) distributed globally under ℗ 2026 DuskyMoon Productions.',
+      'Available on JioSaavn, Shazam, Spotify, and Apple Music.'
+    ],
+    specs: {
+      artist: 'Kxrn ft. Ankit',
+      composer: 'Chitresh Gupta',
+      producers: 'Kxrn, Aman Yadav',
+      label: '℗ 2026 DuskyMoon Productions',
+      catalog: 'DMP-002 · UPC 643709499920',
+      releaseDate: 'October 11, 2026'
+    },
+    timeline: [
+      {
+        version: 'Single Release',
+        date: 'October 11, 2026',
+        milestone: 'Released globally as DMP-002 under DuskyMoon Productions.'
+      }
+    ]
+  },
+  {
     id: 'sapne',
     title: 'Sapne',
     subtitle: 'Music Track Release · Alias Kxrn',
